@@ -31,7 +31,6 @@ const sections = [
     heading: "3. Paying",
     body: [
       "After the free month, your card is charged each month in advance, through Stripe. You can update your card or cancel at any time, using the link in the emails Stripe sends you. If a payment fails and isn't sorted within 14 days, we can pause the service until it's paid, after telling you first.",
-      "Manage your subscription, card and receipts at billing.stripe.com, using the Manage subscription link at the bottom of askjack.uk.",
     ],
   },
   {
