@@ -73,6 +73,7 @@ const goodToKnow = [
   "Send EXPORT any time for all your jobs, quotes and invoices as a spreadsheet, ready for your accountant.",
   "Jack only texts your customers about their own job. No marketing, ever.",
   "Stuck? Send HELP to Jack, or email hello@askjack.uk.",
+  "To update your card, download receipts or cancel, use Manage subscription at the bottom of askjack.uk.",
 ];
 
 export default function Guide() {
