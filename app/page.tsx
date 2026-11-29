@@ -70,6 +70,11 @@ const questions = [
       "No. Jack uses the prices you send him, or the prices and rates you've saved. If a price isn't clear, he asks instead of guessing, and you check every quote before it goes out.",
   },
   {
+    question: "Can my quotes and invoices look like mine?",
+    answer:
+      "Yes. They carry your logo, your business name and your colour, with your own details and bank details. Your invoice numbers carry on from your last one, so your accountant sees one unbroken run. The layout is Jack's own: clean and simple, so every quote looks professional.",
+  },
+  {
     question: "Can I send a voice note or a photo?",
     answer:
       "Yes. Send a voice note and Jack turns it into text, or a photo of your notes with the price in the caption. You still check every quote before it goes.",
