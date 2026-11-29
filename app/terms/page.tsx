@@ -24,13 +24,13 @@ const sections = [
   {
     heading: "2. Your free month",
     body: [
-      "Your first month is free. We'll check in each week, and before it ends we'll ask if you want to carry on. You won't be charged unless you agree.",
+      "Your first month is free. You sign up with a card, and nothing is taken for the first 30 days. Before the free month ends, we'll email you a reminder. If you don't want to carry on, cancel before then and you won't be charged anything. If you don't cancel, your plan carries on and your card is charged monthly.",
     ],
   },
   {
     heading: "3. Paying",
     body: [
-      "After the free month, you pay for each month in advance, by card through Stripe, using the link we send you. If a payment is more than 14 days late, we can pause the service until it's paid, after telling you first.",
+      "After the free month, your card is charged each month in advance, through Stripe. You can update your card or cancel at any time, using the link in the emails Stripe sends you. If a payment fails and isn't sorted within 14 days, we can pause the service until it's paid, after telling you first.",
     ],
   },
   {
@@ -42,7 +42,7 @@ const sections = [
   {
     heading: "5. Stopping",
     body: [
-      "You can stop at any time, for any reason, by telling us. The service runs to the end of the month you've paid for, and there are no refunds for part months. Before it ends, we'll send you all your data as a spreadsheet and tell you how to cancel the call forwarding. Cancelling it also turns off your network voicemail, which your network can turn back on.",
+      "You can stop at any time, for any reason, by telling us or by cancelling through the link in Stripe's emails. The service runs to the end of the month you've paid for, and there are no refunds for part months. Before it ends, we'll send you all your data as a spreadsheet and tell you how to cancel the call forwarding. Cancelling it also turns off your network voicemail, which your network can turn back on.",
       "We can end the service with 30 days' notice, or straight away if Ask Jack is used to break the law.",
     ],
   },
