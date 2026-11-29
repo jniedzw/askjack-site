@@ -28,6 +28,7 @@ const sections: { heading: string; intro?: string; rows: Row[]; plan?: string }[
       ["Log a job", "Who it's for, where, their number and the work, however you like to write it."],
       ["Book a job", "The job and when, like \"Mrs Jones, boiler service, Tuesday 9am\"."],
       ["What's on", "Your jobs for the next 7 days. You also get a week ahead every Sunday evening."],
+      ["Your month", "On the 1st, Jack sends a round-up of last month: missed calls caught, quotes and money. Send MONTH any time for this month so far."],
       ["Move or cancel", "MOVE J4 Thursday 2pm, or CANCEL J4. You can use the customer's name instead of J4."],
       ["Job done", "Tell Jack a job's finished, and he'll offer to invoice it."],
       ["Undo", "Send UNDO and Jack puts back the last thing he did."],
