@@ -1,4 +1,9 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+
+// The real Ask Jack logo, so the picture matches the site.
+const logo = `data:image/svg+xml;base64,${readFileSync(join(process.cwd(), "public/icon.svg")).toString("base64")}`;
 
 // The source of app/opengraph-image.png, the picture shown when someone shares
 // askjack.uk on WhatsApp, Facebook or LinkedIn. It lives outside app/ so it isn't built
@@ -27,22 +32,8 @@ export default function OpenGraphImage() {
       >
         <div style={{ display: "flex", flexDirection: "column", width: 600 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <div
-              style={{
-                width: 64,
-                height: 64,
-                borderRadius: 16,
-                background: "#ea580c",
-                color: "white",
-                fontSize: 38,
-                fontWeight: 700,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              J
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={logo} width={64} height={64} alt="" />
             <div style={{ fontSize: 40, fontWeight: 800 }}>Ask Jack</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", marginTop: 44, fontSize: 64, fontWeight: 800, lineHeight: 1.1, letterSpacing: -1.5 }}>
@@ -67,9 +58,8 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 14, background: "#075e54", color: "white", padding: "22px 20px" }}>
-            <div style={{ width: 42, height: 42, borderRadius: 21, background: "#ea580c", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 22 }}>
-              J
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={logo} width={42} height={42} alt="" style={{ borderRadius: 21 }} />
             <div style={{ fontSize: 24, fontWeight: 700 }}>Jack</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 16, padding: "24px 18px 30px", fontSize: 21, lineHeight: 1.35 }}>

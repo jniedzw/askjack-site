@@ -4,6 +4,7 @@ import Link from "next/link";
 import Calculator from "./ui/calculator";
 import Questions from "./ui/questions";
 import WhatsAppPhone from "./ui/whatsapp-phone";
+import { Avatar, Bubble, Buttons } from "./ui/bubble";
 
 // Switch to true once the business address is in Stripe. The plan buttons then go straight to
 // Stripe's payment pages: 30 days free, card taken, nothing charged until the trial ends.
@@ -67,17 +68,20 @@ const examples = [
   {
     title: "Booking a job",
     you: "Book Mrs Jones, boiler service, Tuesday 9am",
+    time: "07:15",
     jack: "Booked: Mrs Jones, boiler service, Tue 10 Nov, 9am.",
   },
   {
     title: "Finishing a job",
     you: "Done J4",
+    time: "11:32",
     jack: "Done: J4, Mrs Jones, boiler service. Nice one. Tap Make invoice to bill Mrs Jones for quote Q11.",
     buttons: ["Send to customer", "Make invoice"],
   },
   {
     title: "Who owes you",
     you: "Who owes me?",
+    time: "19:05",
     jack: "Who owes you:\nINV-0002: Mrs Patel, £1,497.50, 6 days overdue\nINV-0003: Mr Smith, £85.00\nTotal: £1,582.50\n\nTap Send reminders to text everyone overdue a polite reminder.",
     buttons: ["Send reminders"],
   },
@@ -115,26 +119,21 @@ function Tick() {
 }
 
 // A made-up WhatsApp chat, drawn in WhatsApp's colours so it's clear where Jack lives.
-function Chat({ title, you, jack, buttons = [] }: { title: string; you: string; jack: string; buttons?: string[] }) {
+function Chat({ title, you, jack, time, buttons = [] }: { title: string; you: string; jack: string; time: string; buttons?: string[] }) {
   return (
-    <figure className="overflow-hidden rounded-2xl shadow-lg ring-1 ring-black/5">
+    <figure className="flex flex-col overflow-hidden rounded-2xl shadow-lg ring-1 ring-black/5">
       <figcaption className="flex items-center gap-3 bg-[#075e54] px-4 py-3 text-white">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-bold">J</span>
+        <Avatar size={32} />
         <span>
           <span className="block text-sm font-semibold">Jack</span>
           <span className="block text-xs text-white/70">{title}</span>
         </span>
       </figcaption>
-      <div className="space-y-3 bg-[#efeae2] px-4 py-5 text-sm leading-6">
-        <p className="ml-10 rounded-xl rounded-tr-sm bg-[#d9fdd3] px-3 py-2 shadow-sm">{you}</p>
-        <p className="mr-10 whitespace-pre-line rounded-xl rounded-tl-sm bg-white px-3 py-2 shadow-sm">{jack}</p>
-        {buttons.length > 0 && (
-          <div className="mr-10 grid gap-1.5 text-center text-xs font-semibold text-[#027eb5]" style={{ gridTemplateColumns: `repeat(${buttons.length}, 1fr)` }}>
-            {buttons.map((button) => (
-              <span key={button} className="rounded-lg bg-white py-2 shadow-sm">{button}</span>
-            ))}
-          </div>
-        )}
+      {/* flex-1 so the chat background fills the card when its neighbours are taller */}
+      <div className="flex-1 space-y-2 bg-[#efeae2] px-3 py-4 text-sm leading-6">
+        <Bubble from="you" time={time}>{you}</Bubble>
+        <Bubble from="jack" time={time}>{jack}</Bubble>
+        {buttons.length > 0 && <Buttons labels={buttons} />}
       </div>
     </figure>
   );
