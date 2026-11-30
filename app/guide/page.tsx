@@ -44,7 +44,7 @@ const sections: { heading: string; intro?: string; rows: Row[]; plan?: string }[
       ["Send to customer", "Jack texts them a link where they can see and accept it. You're told when they do."],
       ["Make invoice", "Turns the quote into an invoice with your bank details."],
       ["Quick setup", "Send a photo of one of your old invoices with the caption SETUP. Jack reads your details and bank details off it, and your invoice numbers carry on. Nothing is saved until you reply YES."],
-      ["Your prices", "Save them once, like \"PRICE boiler service 85\", and Jack uses them in quotes. Send PRICES with a list, one a line, or a photo of your price list or an old invoice, to save lots at once."],
+      ["Your prices", "Save them once, like \"PRICE boiler service 85\", and Jack uses them in quotes. Send PRICES with a list, one a line, or photos of your price list or old invoices, to save lots at once. Sending several photos? Send them, then reply PRICES."],
     ],
   },
   {
