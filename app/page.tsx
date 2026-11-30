@@ -72,7 +72,7 @@ const questions = [
   {
     question: "Can my quotes and invoices look like mine?",
     answer:
-      "Yes. They carry your logo, your business name and your colour, with your own details and bank details. Your invoice numbers carry on from your last one, so your accountant sees one unbroken run. The layout is Jack's own: clean and simple, so every quote looks professional.",
+      "Yes. They carry your logo, your business name and your colour, with your own details and bank details. Your invoice numbers carry on from your last one, so your accountant sees one unbroken run. The layout is Jack's own: clean and simple, so every quote looks professional. You choose whether customers see just the total, or a price for each part.",
   },
   {
     question: "Can I send a voice note or a photo?",
