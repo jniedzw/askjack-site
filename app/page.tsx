@@ -102,6 +102,10 @@ const ticks = ["Works in WhatsApp", "30 days free", "No contract"];
 // Stripe's customer portal: customers enter their email and get a one-time login link.
 const manageSubscription = "https://billing.stripe.com/p/login/5kQ8wQ0f64cZeB49Es8ww00";
 
+// The menu links: dark, bold and on a light pill, so they read as buttons to tap.
+const navLink = "rounded-full px-3.5 py-2 transition hover:bg-orange-50 hover:text-brand";
+const phoneLink = "whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-1.5 transition active:bg-orange-100 hover:text-brand";
+
 function Icon({ path }: { path: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true" className="h-6 w-6">
@@ -157,22 +161,22 @@ export default function Home() {
         <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-6 py-4">
           <Image src="/icon.svg" alt="" width={36} height={36} priority />
           <span className="whitespace-nowrap text-xl font-extrabold tracking-tight">Ask Jack</span>
-          <nav className="ml-auto hidden items-center gap-6 text-sm font-medium text-muted sm:flex">
-            <a href="#how" className="hover:text-ink">How it works</a>
-            <a href="#pricing" className="hover:text-ink">Pricing</a>
-            <a href="#questions" className="hover:text-ink">Questions</a>
-            <Link href="/guide" className="hover:text-ink">Guide</Link>
+          <nav className="ml-auto hidden items-center gap-1 text-sm font-semibold text-ink sm:flex">
+            <a href="#how" className={navLink}>How it works</a>
+            <a href="#pricing" className={navLink}>Pricing</a>
+            <a href="#questions" className={navLink}>Questions</a>
+            <Link href="/guide" className={navLink}>Guide</Link>
           </nav>
           <Button href="#pricing" className="ml-auto h-10 px-4 text-sm sm:ml-6">
             Start free
           </Button>
         </div>
         {/* On phones the menu above is hidden, so the same links sit in a row under the header. */}
-        <nav className="flex justify-between gap-4 overflow-x-auto px-6 pb-3 text-sm font-medium text-muted sm:hidden">
-          <a href="#how" className="whitespace-nowrap hover:text-ink">How it works</a>
-          <a href="#pricing" className="whitespace-nowrap hover:text-ink">Pricing</a>
-          <a href="#questions" className="whitespace-nowrap hover:text-ink">Questions</a>
-          <Link href="/guide" className="whitespace-nowrap hover:text-ink">Guide</Link>
+        <nav className="flex justify-between gap-1.5 overflow-x-auto px-3 pb-3 text-sm font-semibold text-ink sm:hidden">
+          <a href="#how" className={phoneLink}>How it works</a>
+          <a href="#pricing" className={phoneLink}>Pricing</a>
+          <a href="#questions" className={phoneLink}>Questions</a>
+          <Link href="/guide" className={phoneLink}>Guide</Link>
         </nav>
       </header>
 
