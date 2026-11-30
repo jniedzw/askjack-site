@@ -185,7 +185,7 @@ export default function Home() {
           <div className="mx-auto grid w-full max-w-5xl items-center gap-12 px-6 py-16 sm:py-24 lg:grid-cols-2">
             <div>
               <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">
-                Your admin, done on <span className="text-brand">WhatsApp.</span>
+                Your admin, done on <span className="text-brand-bright">WhatsApp.</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
                 Jack is an AI assistant for tradespeople. He books your jobs, writes your quotes and

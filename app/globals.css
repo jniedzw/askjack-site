@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-brand: #ea580c;
+  /* Dark enough that white text on it, and it on white, pass the accessibility contrast check (4.5:1). */
+  --color-brand: #c2410c;
   --color-brand-light: #fb923c;
+  /* The logo's orange. Only for big headings, where 3:1 contrast is enough. */
+  --color-brand-bright: #ea580c;
   --color-ink: #0f172a;
-  --color-muted: #64748b;
+  --color-muted: #475569;
   --font-sans: var(--font-geist-sans);
 }
 

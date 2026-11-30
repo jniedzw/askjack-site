@@ -12,7 +12,7 @@ export function Bubble({ from, time, children }: { from: "you" | "jack"; time: s
       }`}
     >
       <div className="whitespace-pre-line">{children}</div>
-      <div className="mt-0.5 text-right text-[10px] leading-none text-slate-500">
+      <div className="mt-0.5 text-right text-[10px] leading-none text-slate-600">
         {time}
         {you && <span className="ml-1 text-[#53bdeb]" aria-hidden="true">✓✓</span>}
       </div>
