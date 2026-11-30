@@ -65,6 +65,7 @@ const sections: { heading: string; intro?: string; rows: Row[]; plan?: string }[
       ["Jobs", "Every job. Change the details or the booking, mark it done, or cancel it."],
       ["Customers", "Everyone you've worked for, with their history and your notes, like a gate code."],
       ["Money", "What's owed, what's paid this month, and every invoice as a PDF."],
+      ["Settings", "Your details, bank details and logo for quotes and invoices, your next invoice and quote numbers, and your prices. Paste in a whole price list at once."],
     ],
   },
 ];
