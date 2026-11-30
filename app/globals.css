@@ -12,3 +12,10 @@ body {
   background: #ffffff;
   color: var(--color-ink);
 }
+
+/* Menu links glide to their section, unless someone has asked their phone to reduce motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

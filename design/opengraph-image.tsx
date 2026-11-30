@@ -77,8 +77,8 @@ export default function OpenGraphImage() {
               Quote Mrs Patel bathroom, 3 days, 650 materials
             </div>
             <div style={{ width: 290, background: "white", borderRadius: 14, padding: "12px 16px", display: "flex", flexDirection: "column" }}>
-              <span>Draft quote saved:</span>
-              <span>bathroom for Mrs Patel,</span>
+              <span>Draft quote Q12 saved:</span>
+              <span>Bathroom for Mrs Patel,</span>
               <span style={{ fontWeight: 700 }}>£1,497.50</span>
             </div>
           </div>
