@@ -25,6 +25,14 @@ const questions = [
   { question: "What if I go on holiday?", answer: "Tell us and we'll pause it, or change the text while you're away." },
   { question: "Can I change plans?", answer: "Yes. Email us and we'll move you between Starter and Pro." },
   { question: "Is VAT added to the price?", answer: "No. The price you see is the price you pay." },
+  { question: "What's the difference between Starter and Pro?", answer: "Starter texts back missed calls. Pro adds jobs, quotes, invoices and reviews on WhatsApp." },
+  { question: "How do I give Jack my prices?", answer: "Type them, paste a list, or send a photo of a price list or an old invoice." },
+  { question: "How do customers accept a quote?", answer: "They get a link to view it and tap Accept, and Jack tells you straight away." },
+  { question: "How do customers pay me?", answer: "Straight to your bank, using the details on your invoice. Jack never touches your money." },
+  { question: "What if the caller withheld their number?", answer: "There's no number to text, but you still get an alert about the call." },
+  { question: "Will someone who rings twice get two texts?", answer: "No. A caller gets one text back a day, however often they ring." },
+  { question: "Can I see everything on a computer?", answer: "Yes. Your private page works on any phone, tablet or computer." },
+  { question: "I'm not great with tech. Is that a problem?", answer: "Not at all. If you can send a WhatsApp, you can use Jack, and we set it up with you." },
 ];
 
 const SHOWN_AT_FIRST = 8;
