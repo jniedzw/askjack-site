@@ -21,6 +21,7 @@ const sections = [
       "If a tradesperson uses Ask Jack for your job: your name, address and phone number, details of the work, the quotes, invoices, bookings and payments for it, and any notes the tradesperson keeps to help with the job, such as how to get in or where to park.",
       "If you are a tradesperson using Ask Jack: your name, business name, business address, mobile number, bank details for your invoices, your prices, and the messages you send to Jack.",
       "If you log in to your Ask Jack page: one cookie that keeps you logged in. We don't use advertising or tracking cookies.",
+      "If you visit askjack.uk: we count visits with Cloudflare Web Analytics, which shows us totals like pages viewed, country and device type. It uses no cookies and doesn't identify you.",
       "If you email us: your email address and what you send us.",
     ],
   },
@@ -44,6 +45,7 @@ const sections = [
       "Render, who host our service on servers in the EU. Render's own suppliers may process data outside the UK, using legal safeguards.",
       "Meta, who run WhatsApp, which tradespeople use to message Jack. Meta may process data outside the UK, using legal safeguards.",
       "Anthropic, who provide our AI. When a tradesperson messages Jack about a job, that message is sent to Anthropic to be read. Anthropic doesn't use it to train AI models, and deletes it within 30 days, except where needed to stop misuse of its service or by law. Anthropic processes data outside the UK, mainly in the US, under standard contractual clauses with the UK's approved addendum.",
+      "Cloudflare, who host this website and count its visits anonymously. Cloudflare may process data outside the UK, using legal safeguards.",
       "AssemblyAI, who turn voice notes a tradesperson sends to Jack into text. The audio is processed in the EU and isn't kept afterwards, and AssemblyAI doesn't use it to train its models. AssemblyAI's account systems are in the US, covered by the UK's approved data transfer safeguards.",
     ],
   },
@@ -71,7 +73,7 @@ export default function Privacy() {
         ← Back to Ask Jack
       </Link>
       <h1 className="mt-6 text-3xl font-extrabold tracking-tight">Privacy policy</h1>
-      <p className="mt-2 text-sm text-muted">Last updated: 28 November 2026</p>
+      <p className="mt-2 text-sm text-muted">Last updated: 30 November 2026</p>
       {sections.map((section) => (
         <section key={section.heading} className="mt-8">
           <h2 className="text-lg font-bold">{section.heading}</h2>
