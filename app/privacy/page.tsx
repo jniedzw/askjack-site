@@ -33,6 +33,7 @@ const sections = [
       "To provide our service to tradespeople, under our contract with them, and to reply to emails.",
       "We use AI to turn a tradesperson's messages, photos and voice notes into draft quotes, jobs and bookings. The tradesperson checks every quote before it's sent, and the AI never sets a price: prices come from the tradesperson.",
       "If a tradesperson sends you a quote through Ask Jack, we text you a link to it from their business number, and tell them if you accept it. If an invoice is overdue, they can ask us to text you a polite reminder.",
+      "If you haven't replied to a quote, the tradesperson can ask us to text you one friendly follow-up about it. If you're booked in, we text you a reminder the day before.",
       "If you tick the box when you accept a quote, we text you once after the job to ask for a review. We only do this if you tick the box, and you can reply STOP at any time.",
       "Otherwise we only text you about your own enquiry or job. We don't send marketing texts, and we never sell your information.",
     ],
