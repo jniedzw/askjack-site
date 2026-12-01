@@ -279,7 +279,7 @@ export default function Home() {
                     key={plan.key}
                     className={`flex flex-col rounded-2xl bg-white p-8 ${main ? "border-2 border-brand shadow-lg shadow-orange-600/10" : "border border-slate-200"}`}
                   >
-                    <span className={`w-fit rounded-full px-2.5 py-0.5 text-xs font-semibold ${main ? "bg-orange-100 text-brand" : "bg-slate-100 text-muted"}`}>
+                    <span className={`w-fit rounded-full px-2.5 py-0.5 text-xs font-semibold ${main ? "bg-orange-100 text-orange-800" : "bg-slate-100 text-muted"}`}>
                       {plan.tag}
                     </span>
                     <h3 className="mt-4 text-lg font-bold">{plan.name}</h3>

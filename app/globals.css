@@ -2,7 +2,7 @@
 
 @theme inline {
   /* Dark enough that white text on it, and it on white, pass the accessibility contrast check (4.5:1). */
-  --color-brand: #c2410c;
+  --color-brand: #d64000;
   --color-brand-light: #fb923c;
   /* The logo's orange. Only for big headings, where 3:1 contrast is enough. */
   --color-brand-bright: #ea580c;

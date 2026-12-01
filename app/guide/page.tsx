@@ -95,7 +95,7 @@ export default function Guide() {
           <h2 className="flex items-center gap-3 text-xl font-bold">
             {section.heading}
             {section.plan && (
-              <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-brand">
+              <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-orange-800">
                 {section.plan}
               </span>
             )}
