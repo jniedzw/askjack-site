@@ -11,6 +11,7 @@ const sections = [
     heading: "Who we are",
     body: [
       "Ask Jack is run by James Niedzwiecki, a sole trader based in Liverpool, UK. You can contact us at hello@askjack.uk.",
+      "We're registered with the Information Commissioner's Office (ICO), the UK's data protection regulator. Our registration number is ZC288840.",
       "Ask Jack provides missed-call text-back and admin tools for tradespeople. If you ring a tradesperson who uses Ask Jack, that tradesperson decides how your details are used for their business, and we handle them on their behalf. For tradespeople who use our service, and people who contact us directly, we decide how the information is used.",
     ],
   },
@@ -74,7 +75,7 @@ export default function Privacy() {
         ← Back to Ask Jack
       </Link>
       <h1 className="mt-6 text-3xl font-extrabold tracking-tight">Privacy policy</h1>
-      <p className="mt-2 text-sm text-muted">Last updated: 30 November 2026</p>
+      <p className="mt-2 text-sm text-muted">Last updated: 2 December 2026</p>
       {sections.map((section) => (
         <section key={section.heading} className="mt-8">
           <h2 className="text-lg font-bold">{section.heading}</h2>
