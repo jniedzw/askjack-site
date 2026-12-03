@@ -24,7 +24,7 @@ export default function Calculator() {
   const jobsToCover = value > 0 ? Math.ceil(PRO_PRICE / value) : 0;
 
   return (
-    <div className="mt-8 grid gap-6 rounded-2xl border border-slate-200 p-6 sm:grid-cols-2">
+    <div className="mt-8 grid gap-6 rounded-2xl bg-white p-6 shadow-xl shadow-orange-900/20 sm:grid-cols-2">
       <div className="space-y-4">
         <label className="block">
           <span className="font-medium">Missed calls a week</span>

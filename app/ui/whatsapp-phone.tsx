@@ -1,5 +1,6 @@
 import { Avatar, Bubble, Buttons } from "./bubble";
 
+// Sits on the dark hero, so the chat sets its own dark text.
 // An illustration of a quote on WhatsApp, with a made-up customer and job.
 // The wording matches Jack's real reply in the app (whatsapp.py), so check it when that changes.
 export default function WhatsAppPhone() {
@@ -8,7 +9,7 @@ export default function WhatsAppPhone() {
       <div
         role="img"
         aria-label="A WhatsApp chat where a tradesperson asks Jack for a quote and gets a PDF back"
-        className="overflow-hidden rounded-[2.5rem] border-8 border-ink bg-[#efeae2] shadow-2xl"
+        className="overflow-hidden rounded-[2.5rem] border-8 border-slate-700 bg-[#efeae2] text-ink shadow-2xl shadow-black/50"
       >
         <div className="flex items-center gap-3 bg-[#075e54] px-4 pt-6 pb-3 text-white">
           <Avatar />
@@ -29,7 +30,7 @@ export default function WhatsAppPhone() {
           <Buttons labels={["Make final", "Change"]} />
         </div>
       </div>
-      <figcaption className="mt-4 text-center text-sm text-muted">
+      <figcaption className="mt-4 text-center text-sm text-slate-400">
         Priced from your rates. You check it first.
       </figcaption>
     </figure>

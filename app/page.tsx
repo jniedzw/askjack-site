@@ -44,15 +44,6 @@ const plans = [
   },
 ];
 
-const features = [
-  { title: "Missed-call text-back", body: "Callers you miss get a text from your business in seconds.", icon: "PHONE" },
-  { title: "Jobs and your diary", body: "Log and book jobs with a message or a voice note.", icon: "CHAT" },
-  { title: "Quotes customers accept", body: "From a message or a photo, priced from your own rates.", icon: "DOC" },
-  { title: "Get paid", body: "Invoices, who owes you, and polite reminders.", icon: "POUND" },
-  { title: "Your own page", body: "Jobs, customers and money, on any phone.", icon: "MONITOR" },
-  { title: "More reviews", body: "Jack asks happy customers for a Google review.", icon: "STAR" },
-];
-
 // Simple line icons for the feature cards.
 const icons: Record<string, string> = {
   CHAT: "M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 0 1 .778-.332 48.294 48.294 0 0 0 5.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z",
@@ -66,12 +57,18 @@ const icons: Record<string, string> = {
 // Made-up examples, written the way Jack really replies. Check them against whatsapp.py when replies change.
 const examples = [
   {
+    heading: "Jobs and your diary",
+    blurb: "Log and book jobs with a message or a voice note. Customers get a reminder the day before.",
+    icon: "CHAT",
     title: "Booking a job",
     you: "Book Mrs Jones, boiler service, Tuesday 9am",
     time: "07:15",
     jack: "Booked: Mrs Jones, boiler service, Tue 10 Nov, 9am.",
   },
   {
+    heading: "Quotes and invoices",
+    blurb: "From a message or a photo, priced from your rates, with your logo. Customers accept with a tap.",
+    icon: "DOC",
     title: "Finishing a job",
     you: "Done J4",
     time: "11:32",
@@ -79,6 +76,9 @@ const examples = [
     buttons: ["Send to customer", "Make invoice"],
   },
   {
+    heading: "Get paid",
+    blurb: "See who owes you at a glance, and send polite reminders in one tap.",
+    icon: "POUND",
     title: "Who owes you",
     you: "Who owes me?",
     time: "19:05",
@@ -95,6 +95,11 @@ const missedCall = {
   textBack: "Hi, it's Dave's Plumbing. Sorry we missed your call. What can we help with? We'll call you back today.",
   reply: "Leaking tap under the sink. Any chance of Thursday?",
 };
+
+const extras = [
+  { title: "Your own page", body: "Jobs, customers and money, on any phone or computer.", icon: "MONITOR" },
+  { title: "More reviews", body: "Jack asks happy customers for a Google review.", icon: "STAR" },
+];
 
 const starting = [
   { title: "Pick a plan", body: "30 days free. Cancel before then and you pay nothing." },
@@ -126,9 +131,9 @@ function Icon({ path }: { path: string }) {
   );
 }
 
-function Tick() {
+function Tick({ light = false }: { light?: boolean }) {
   return (
-    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="h-5 w-5 flex-none text-brand">
+    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className={`h-5 w-5 flex-none ${light ? "text-brand-light" : "text-brand"}`}>
       <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clipRule="evenodd" />
     </svg>
   );
@@ -253,26 +258,29 @@ export default function Home() {
       </header>
 
       <main className="flex flex-1 flex-col">
-        <section className="bg-gradient-to-b from-orange-50 to-white">
-          <div className="mx-auto grid w-full max-w-5xl items-center gap-12 px-6 py-16 sm:py-24 lg:grid-cols-2">
+        <section className="relative overflow-hidden bg-ink text-white">
+          {/* A soft orange glow behind the phone. */}
+          <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-brand/30 blur-3xl" />
+          <div className="relative mx-auto grid w-full max-w-5xl items-center gap-12 px-6 py-16 sm:py-24 lg:grid-cols-2">
             <div>
-              <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">
-                Your admin, done on <span className="text-brand-bright">WhatsApp.</span>
+              <p className="text-sm font-semibold uppercase tracking-widest text-brand-light">For UK tradespeople</p>
+              <h1 className="mt-4 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">
+                Your admin, done on <span className="text-brand-light">WhatsApp.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
+              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
                 Jack is an AI assistant for tradespeople. He books your jobs, writes your quotes and
                 invoices, and texts back the calls you miss.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Button href="#pricing">Start your free month</Button>
-                <a href="#how" className="text-center font-semibold text-ink hover:text-brand sm:px-4">
+                <a href="#how" className="text-center font-semibold text-white hover:text-brand-light sm:px-4">
                   See how it works &rarr;
                 </a>
               </div>
-              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-slate-200">
                 {ticks.map((tick) => (
                   <li key={tick} className="flex items-center gap-1.5">
-                    <Tick /> {tick}
+                    <Tick light /> {tick}
                   </li>
                 ))}
               </ul>
@@ -297,26 +305,27 @@ export default function Home() {
             <p className="mt-3 max-w-xl leading-7 text-muted">
               On Pro, Jack does the rest of your admin too. Say it the way you&apos;d say it to a mate, and you check everything before it reaches a customer.
             </p>
-            <div className="mt-10 grid gap-6 sm:grid-cols-3">
-              {examples.map((item) => (
-                <Chat key={item.title} {...item} />
+            <div className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
+              {examples.map(({ heading, blurb, icon, ...chat }) => (
+                <div key={heading} className="flex flex-col">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-100 text-brand">
+                    <Icon path={icons[icon]} />
+                  </span>
+                  <h3 className="mt-4 font-bold">{heading}</h3>
+                  <p className="mt-1 mb-5 flex-1 leading-7 text-muted">{blurb}</p>
+                  <Chat {...chat} />
+                </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        <section>
-          <div className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
-            <h2 className="text-3xl font-extrabold tracking-tight">What Jack does</h2>
-            <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {features.map((feature) => (
-                <div key={feature.title} className="flex gap-4">
+            <div className="mt-12 grid gap-6 border-t border-slate-200 pt-10 sm:grid-cols-2">
+              {extras.map((extra) => (
+                <div key={extra.title} className="flex gap-4">
                   <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-orange-100 text-brand">
-                    <Icon path={icons[feature.icon]} />
+                    <Icon path={icons[extra.icon]} />
                   </span>
                   <div>
-                    <h3 className="font-bold">{feature.title}</h3>
-                    <p className="mt-1 leading-7 text-muted">{feature.body}</p>
+                    <h3 className="font-bold">{extra.title}</h3>
+                    <p className="mt-1 leading-7 text-muted">{extra.body}</p>
                   </div>
                 </div>
               ))}
@@ -324,9 +333,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-slate-50">
+        <section className="bg-brand">
           <div className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
-            <h2 className="text-3xl font-extrabold tracking-tight">What are missed calls costing you?</h2>
+            <h2 className="text-3xl font-extrabold tracking-tight text-white">What are missed calls costing you?</h2>
             <Calculator />
           </div>
         </section>
