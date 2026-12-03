@@ -56,6 +56,7 @@ const sections = [
     body: [
       "We keep call and message records for up to 12 months, then delete them. Deleted records may remain in our providers' backups for up to 30 more days, and in our own encrypted backups for up to four weeks. If you reply STOP, we keep your number on a do-not-text list so that we can respect your choice.",
       "We keep job, quote, invoice, booking and payment records, and the tradesperson's notes, while the tradesperson uses Ask Jack, because they're the tradesperson's business records. When a tradesperson leaves, we give them a copy and delete the records within 30 days.",
+      "If you're a tradesperson using Ask Jack, we keep our signed agreement with you and our billing records for 6 years after you leave, because the law requires us to keep business and tax records, and in case of a dispute. They're kept privately and securely, then deleted.",
     ],
   },
   {
