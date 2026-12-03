@@ -37,14 +37,110 @@ const questions = [
 
 const SHOWN_AT_FIRST = 8;
 
+// Little words that don't say what someone's asking about, so searching ignores them.
+const IGNORED = new Set(
+  "a an and are be can could do does for get got how i if im is it its me my of on or the to what whats when where which who will with would you your".split(" "),
+);
+
+// Words people might use for the same thing. Each group counts as one word when searching.
+const SAME_MEANING = [
+  ["cost", "price", "fee", "charge", "much", "expensive", "cheap", "monthly", "subscription"],
+  ["pay", "paid", "payment", "money", "bank"],
+  ["cancel", "stop", "quit", "leave", "end", "contract", "tie"],
+  ["holiday", "away", "pause", "vacation", "break"],
+  ["phone", "mobile", "number", "iphone", "android", "sim"],
+  ["text", "sms", "message", "messages"],
+  ["call", "ring", "rang", "missed", "divert", "forward", "forwarding"],
+  ["data", "privacy", "gdpr", "information", "secure", "safe"],
+  ["app", "download", "install"],
+  ["mistake", "wrong", "undo", "error", "fix"],
+  ["customer", "client", "caller"],
+  ["vat", "tax"],
+  ["quote", "estimate", "quotes"],
+  ["invoice", "bill", "invoices"],
+  ["tech", "technical", "computer", "laptop", "tablet", "easy", "hard"],
+  ["trial", "free", "start", "try"],
+  ["plan", "plans", "starter", "pro", "upgrade"],
+];
+
+// Cut word endings, so "costs", "costing" and "cost" all match.
+function stem(word: string) {
+  return word.replace(/(ing|ed|s)$/, "") || word;
+}
+
+
+function wordsIn(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]/g, " ")
+    .split(/\s+/)
+    .filter((word) => word && !IGNORED.has(word));
+}
+
+// True if two words are the same apart from one letter, so a small typo still matches.
+function nearlySame(a: string, b: string) {
+  if (a === b) return true;
+  // Short words and groups must match exactly: "#1" isn't a typo for "#2".
+  if (a.startsWith("#") || b.startsWith("#")) return false;
+  if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 4) return false;
+  let i = 0;
+  let j = 0;
+  let differences = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i++;
+      j++;
+      continue;
+    }
+    if (++differences > 1) return false;
+    if (a.length > b.length) i++;
+    else if (b.length > a.length) j++;
+    else {
+      i++;
+      j++;
+    }
+  }
+  return differences + (a.length - i) + (b.length - j) <= 1;
+}
+
+// The group a word belongs to (like "#0"), or the word's own stem. A small typo still finds its group.
+function meaning(word: string) {
+  const stemmed = stem(word);
+  const group = SAME_MEANING.findIndex((words) => words.some((w) => nearlySame(stem(w), stemmed)));
+  return group >= 0 ? `#${group}` : stemmed;
+}
+
+// How well a question matches the search: each searched word found counts, more in the question than the answer.
+function score(item: { question: string; answer: string }, searched: string[]) {
+  const inQuestion = wordsIn(item.question).map(meaning);
+  const inAnswer = wordsIn(item.answer).map(meaning);
+  let total = 0;
+  for (const word of searched) {
+    const found = (words: string[]) => words.some((w) => nearlySame(w, word));
+    if (found(inQuestion)) total += 2;
+    else if (found(inAnswer)) total += 1;
+  }
+  return total;
+}
+
 export default function Questions() {
   const [search, setSearch] = useState("");
   const [showAll, setShowAll] = useState(false);
   const words = search.trim().toLowerCase();
 
-  const matching = words
-    ? questions.filter((item) => `${item.question} ${item.answer}`.toLowerCase().includes(words))
-    : questions;
+  // Best matches first. Words like "how" and "do" are ignored, so they don't match everything.
+  const searched = wordsIn(words).map(meaning);
+  const matching = searched.length
+    ? questions
+        .map((item) => ({ item, points: score(item, searched) }))
+        .filter(({ points }) => points > 0)
+        .sort((a, b) => b.points - a.points)
+        // Drop weak matches when there are strong ones, so the list stays short.
+        .filter(({ points }, _, list) => points * 2 >= list[0].points)
+        .map(({ item }) => item)
+    : words
+      ? []
+      : questions;
   const shown = words || showAll ? matching : matching.slice(0, SHOWN_AT_FIRST);
 
   return (
