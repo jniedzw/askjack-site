@@ -87,6 +87,15 @@ const examples = [
   },
 ];
 
+// The missed-call flow, with a made-up business and an Ofcom drama number (07700 900xxx).
+// The wording matches the app (admin.py's default text, main.py's alert and forward), so check it when those change.
+const missedCall = {
+  business: "Dave's Plumbing",
+  caller: "+447700900123",
+  textBack: "Hi, it's Dave's Plumbing. Sorry we missed your call. What can we help with? We'll call you back today.",
+  reply: "Leaking tap under the sink. Any chance of Thursday?",
+};
+
 const starting = [
   { title: "Pick a plan", body: "30 days free. Cancel before then and you pay nothing." },
   { title: "We set it up with you", body: "Your number, your wording and a test call, usually within a day." },
@@ -96,6 +105,9 @@ const starting = [
 
 // Real customers only, with their permission. This section stays hidden while empty.
 const testimonials: { quote: string; name: string; trade: string }[] = [];
+
+// Under the plans: the things a careful buyer checks. All true today (ICO number on /privacy).
+const trust = ["UK based", "Registered with the ICO", "UK GDPR", "Your data is never sold", "Set up with you, by a person"];
 
 const ticks = ["Works in WhatsApp", "30 days free", "No contract"];
 
@@ -140,6 +152,66 @@ function Chat({ title, you, jack, time, buttons = [] }: { title: string; you: st
         {buttons.length > 0 && <Buttons labels={buttons} />}
       </div>
     </figure>
+  );
+}
+
+// A text message as the caller sees it: grey on the left from the business, blue on the right from them.
+function Sms({ from, children }: { from: "business" | "caller"; children: React.ReactNode }) {
+  const caller = from === "caller";
+  return (
+    <div className={`w-fit max-w-[85%] rounded-2xl px-3.5 py-2 ${caller ? "ml-auto bg-[#0a84ff] text-white" : "bg-slate-200"}`}>
+      {children}
+    </div>
+  );
+}
+
+function Step({ number, title, children }: { number: number; title: string; children: React.ReactNode }) {
+  return (
+    <li className="flex flex-col">
+      <p className="flex items-center gap-3 font-bold">
+        <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-brand text-sm text-white">{number}</span>
+        {title}
+      </p>
+      <div className="mt-4 flex-1 overflow-hidden rounded-2xl shadow-lg ring-1 ring-black/5">{children}</div>
+    </li>
+  );
+}
+
+// The missed-call text-back, start to finish: the call, the caller's text, and your alert.
+function MissedCall() {
+  return (
+    <ol className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
+      <Step number={1} title="You can't get to the phone">
+        <div className="flex h-full flex-col items-center justify-center gap-3 bg-ink px-6 py-10 text-center text-white">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-red-500">
+            <Icon path={icons.PHONE} />
+          </span>
+          <span className="text-lg font-semibold">Missed call</span>
+          <span className="text-sm text-slate-300">Up a ladder, under a sink, or driving.</span>
+        </div>
+      </Step>
+      <Step number={2} title="They get a text in seconds">
+        <div className="flex h-full flex-col bg-white text-sm leading-6">
+          <p className="border-b border-slate-200 py-2 text-center text-xs font-semibold text-muted">{missedCall.business}</p>
+          <div className="space-y-2 px-3 py-4">
+            <Sms from="business">{missedCall.textBack}</Sms>
+            <Sms from="caller">{missedCall.reply}</Sms>
+          </div>
+        </div>
+      </Step>
+      <Step number={3} title="You get it all on WhatsApp">
+        <div className="flex h-full flex-col">
+          <div className="flex items-center gap-3 bg-[#075e54] px-4 py-3 text-white">
+            <Avatar size={32} />
+            <span className="text-sm font-semibold">Jack</span>
+          </div>
+          <div className="flex-1 space-y-2 bg-[#efeae2] px-3 py-4 text-sm leading-6">
+            <Bubble from="jack" time="10:02">Missed call from {missedCall.caller}: we texted them back.</Bubble>
+            <Bubble from="jack" time="10:04">From {missedCall.caller}: {missedCall.reply}</Bubble>
+          </div>
+        </div>
+      </Step>
+    </ol>
   );
 }
 
@@ -209,11 +281,21 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="how" className="scroll-mt-24 bg-slate-50">
+        <section id="how" className="scroll-mt-24">
           <div className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
-            <h2 className="text-3xl font-extrabold tracking-tight">Just message Jack</h2>
+            <h2 className="text-3xl font-extrabold tracking-tight">Never lose a missed call</h2>
             <p className="mt-3 max-w-xl leading-7 text-muted">
-              Say it the way you&apos;d say it to a mate. You check everything before it reaches a customer.
+              On both plans. Calls ring you as normal first. Only the ones you don&apos;t answer come to Jack.
+            </p>
+            <MissedCall />
+          </div>
+        </section>
+
+        <section className="bg-slate-50">
+          <div className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
+            <h2 className="text-3xl font-extrabold tracking-tight">Then just message Jack</h2>
+            <p className="mt-3 max-w-xl leading-7 text-muted">
+              On Pro, Jack does the rest of your admin too. Say it the way you&apos;d say it to a mate, and you check everything before it reaches a customer.
             </p>
             <div className="mt-10 grid gap-6 sm:grid-cols-3">
               {examples.map((item) => (
@@ -270,7 +352,7 @@ export default function Home() {
         <section id="pricing" className="scroll-mt-24">
           <div className="mx-auto w-full max-w-5xl px-6 py-16 sm:py-24">
             <h2 className="text-3xl font-extrabold tracking-tight">Simple pricing</h2>
-            <p className="mt-3 text-muted">30 days free on either plan. No contract.</p>
+            <p className="mt-3 text-muted">30 days free on either plan. No contract. No VAT on top.</p>
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
               {plans.map((plan) => {
                 const main = plan.key === "pro";
@@ -306,6 +388,14 @@ export default function Home() {
                 );
               })}
             </div>
+
+            <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted">
+              {trust.map((item) => (
+                <li key={item} className="flex items-center gap-1.5">
+                  <Tick /> {item}
+                </li>
+              ))}
+            </ul>
 
             <ol className="mt-12 grid gap-6 border-t border-slate-200 pt-10 sm:grid-cols-3">
               {starting.map((step, index) => (
