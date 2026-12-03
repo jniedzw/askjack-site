@@ -305,14 +305,15 @@ export default function Home() {
             <p className="mt-3 max-w-xl leading-7 text-muted">
               On Pro, Jack does the rest of your admin too. Say it the way you&apos;d say it to a mate, and you check everything before it reaches a customer.
             </p>
-            <div className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
+            {/* Each column shares the grid's rows (subgrid), so icons, headings, text and chats all line up. */}
+            <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-3">
               {examples.map(({ heading, blurb, icon, ...chat }) => (
-                <div key={heading} className="flex flex-col">
+                <div key={heading} className="grid grid-rows-[auto_auto_auto_1fr] sm:row-span-4 sm:grid-rows-subgrid sm:gap-y-0">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-100 text-brand">
                     <Icon path={icons[icon]} />
                   </span>
                   <h3 className="mt-4 font-bold">{heading}</h3>
-                  <p className="mt-1 mb-5 flex-1 leading-7 text-muted">{blurb}</p>
+                  <p className="mt-1 mb-5 leading-7 text-muted">{blurb}</p>
                   <Chat {...chat} />
                 </div>
               ))}
