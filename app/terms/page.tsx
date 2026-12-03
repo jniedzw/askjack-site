@@ -18,7 +18,7 @@ const sections = [
     heading: "1. What you get",
     body: [
       "Starter, £49 a month: your own business phone number, a text back to callers you miss, an alert to you for each missed call, your customers' replies forwarded to you, and a family and friends list that never gets the text.",
-      "Pro, £99 a month: everything in Starter, plus Jack, your admin assistant on WhatsApp: logging and booking jobs, quotes and invoices from your messages, who owes you, a weekly update, and your own web page with your jobs, customers and money. Jack can also text your customers their quotes and polite payment reminders when you ask, and, only if they agree, one review request after a job.",
+      "Pro, £99 a month: everything in Starter, plus Jack, your admin assistant on WhatsApp: logging and booking jobs, quotes and invoices from your messages, who owes you, a weekly update and a monthly round-up, and your own web page with your jobs, customers and money. Jack can also text your customers their quotes, one friendly follow-up about a quote, and polite payment reminders when you ask, a reminder the day before a booked job (unless you turn these off), and, only if they agree, one review request after a job.",
     ],
   },
   {
@@ -91,7 +91,7 @@ export default function Terms() {
         ← Back to Ask Jack
       </Link>
       <h1 className="mt-6 text-3xl font-extrabold tracking-tight">Terms</h1>
-      <p className="mt-2 text-sm text-muted">Last updated: 28 November 2026</p>
+      <p className="mt-2 text-sm text-muted">Last updated: 2 December 2026</p>
       {sections.map((section) => (
         <section key={section.heading} className="mt-8">
           <h2 className="text-lg font-bold">{section.heading}</h2>
