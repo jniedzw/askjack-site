@@ -4,7 +4,8 @@ import Link from "next/link";
 import Calculator from "./ui/calculator";
 import Questions from "./ui/questions";
 import WhatsAppPhone from "./ui/whatsapp-phone";
-import { Avatar, Bubble, Buttons } from "./ui/bubble";
+import { Phone, WhatsAppHeader, WhatsAppScreen } from "./ui/phone";
+import { Bubble, Buttons } from "./ui/bubble";
 
 // Switch to true once the business address is in Stripe. The plan buttons then go straight to
 // Stripe's payment pages: 30 days free, card taken, nothing charged until the trial ends.
@@ -139,24 +140,17 @@ function Tick({ light = false }: { light?: boolean }) {
   );
 }
 
-// A made-up WhatsApp chat, drawn in WhatsApp's colours so it's clear where Jack lives.
+// A made-up WhatsApp chat with Jack, on a phone.
 function Chat({ title, you, jack, time, buttons = [] }: { title: string; you: string; jack: string; time: string; buttons?: string[] }) {
   return (
-    <figure className="flex flex-col overflow-hidden rounded-2xl shadow-lg ring-1 ring-black/5">
-      <figcaption className="flex items-center gap-3 bg-[#075e54] px-4 py-3 text-white">
-        <Avatar size={32} />
-        <span>
-          <span className="block text-sm font-semibold">Jack</span>
-          <span className="block text-xs text-white/70">{title}</span>
-        </span>
-      </figcaption>
-      {/* flex-1 so the chat background fills the card when its neighbours are taller */}
-      <div className="flex-1 space-y-2 bg-[#efeae2] px-3 py-4 text-sm leading-6">
+    <Phone label={`A WhatsApp chat with Jack: ${title.toLowerCase()}`}>
+      <WhatsAppHeader />
+      <WhatsAppScreen>
         <Bubble from="you" time={time}>{you}</Bubble>
         <Bubble from="jack" time={time}>{jack}</Bubble>
         {buttons.length > 0 && <Buttons labels={buttons} />}
-      </div>
-    </figure>
+      </WhatsAppScreen>
+    </Phone>
   );
 }
 
@@ -164,7 +158,7 @@ function Chat({ title, you, jack, time, buttons = [] }: { title: string; you: st
 function Sms({ from, children }: { from: "business" | "caller"; children: React.ReactNode }) {
   const caller = from === "caller";
   return (
-    <div className={`w-fit max-w-[85%] rounded-2xl px-3.5 py-2 ${caller ? "ml-auto bg-[#0a84ff] text-white" : "bg-slate-200"}`}>
+    <div className={`w-fit max-w-[80%] rounded-2xl px-3 py-1.5 ${caller ? "ml-auto bg-[#34c759] text-white" : "bg-[#e9e9eb]"}`}>
       {children}
     </div>
   );
@@ -177,7 +171,7 @@ function Step({ number, title, children }: { number: number; title: string; chil
         <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-brand text-sm text-white">{number}</span>
         {title}
       </p>
-      <div className="mt-4 flex-1 overflow-hidden rounded-2xl shadow-lg ring-1 ring-black/5">{children}</div>
+      <div className="mt-6">{children}</div>
     </li>
   );
 }
@@ -187,34 +181,48 @@ function MissedCall() {
   return (
     <ol className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
       <Step number={1} title="You can't get to the phone">
-        <div className="flex h-full flex-col items-center justify-center gap-3 bg-ink px-6 py-10 text-center text-white">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-red-500">
-            <Icon path={icons.PHONE} />
-          </span>
-          <span className="text-lg font-semibold">Missed call</span>
-          <span className="text-sm text-slate-300">Up a ladder, under a sink, or driving.</span>
-        </div>
+        <Phone dark label="A phone's lock screen showing a missed call">
+          <div className="flex flex-1 flex-col bg-gradient-to-b from-slate-700 via-slate-800 to-slate-950 px-3 pt-5 text-white">
+            <p className="text-center text-sm font-medium text-white/80">Thursday</p>
+            <p className="text-center text-6xl font-semibold tracking-tight">10:01</p>
+            <div className="mt-8 rounded-2xl bg-white/15 p-3 text-[13px] backdrop-blur">
+              <p className="flex items-center justify-between text-[11px] text-white/70">
+                <span className="flex items-center gap-1.5">
+                  <span className="flex h-4 w-4 items-center justify-center rounded bg-[#34c759]">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-2.5 w-2.5"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" /></svg>
+                  </span>
+                  PHONE
+                </span>
+                now
+              </p>
+              <p className="mt-1.5 font-semibold">Missed Call</p>
+              <p className="text-white/80">+44 7700 900123</p>
+            </div>
+            <p className="mt-auto pb-6 text-center text-xs text-white/60">Up a ladder, under a sink, or driving.</p>
+          </div>
+        </Phone>
       </Step>
       <Step number={2} title="They get a text in seconds">
-        <div className="flex h-full flex-col bg-white text-sm leading-6">
-          <p className="border-b border-slate-200 py-2 text-center text-xs font-semibold text-muted">{missedCall.business}</p>
-          <div className="space-y-2 px-3 py-4">
+        <Phone label="The caller's phone, with a text from the business and their reply">
+          <div className="flex flex-none flex-col items-center border-b border-slate-200 bg-[#f6f6f6] pb-2 pt-1">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-b from-slate-400 to-slate-500 text-xs font-semibold text-white">DP</span>
+            <span className="mt-1 text-[11px] font-medium">{missedCall.business}</span>
+          </div>
+          <div className="flex-1 space-y-2 bg-white px-3 py-3 text-[13px] leading-5">
+            <p className="text-center text-[10px] text-slate-400">Text Message · Today 10:01</p>
             <Sms from="business">{missedCall.textBack}</Sms>
             <Sms from="caller">{missedCall.reply}</Sms>
           </div>
-        </div>
+        </Phone>
       </Step>
       <Step number={3} title="You get it all on WhatsApp">
-        <div className="flex h-full flex-col">
-          <div className="flex items-center gap-3 bg-[#075e54] px-4 py-3 text-white">
-            <Avatar size={32} />
-            <span className="text-sm font-semibold">Jack</span>
-          </div>
-          <div className="flex-1 space-y-2 bg-[#efeae2] px-3 py-4 text-sm leading-6">
-            <Bubble from="jack" time="10:02">Missed call from {missedCall.caller}: we texted them back.</Bubble>
+        <Phone label="Your WhatsApp, with Jack's missed-call alert and the caller's reply">
+          <WhatsAppHeader />
+          <WhatsAppScreen>
+            <Bubble from="jack" time="10:01">Missed call from {missedCall.caller}: we texted them back.</Bubble>
             <Bubble from="jack" time="10:04">From {missedCall.caller}: {missedCall.reply}</Bubble>
-          </div>
-        </div>
+          </WhatsAppScreen>
+        </Phone>
       </Step>
     </ol>
   );
