@@ -9,7 +9,7 @@ export function Phone({ children, dark = false, tall = false, label }: { childre
     <div
       role="img"
       aria-label={label}
-      className={`mx-auto flex w-full max-w-[20rem] flex-col overflow-hidden rounded-3xl text-ink shadow-xl shadow-slate-900/15 ring-1 ring-slate-900/10 ${dark ? "bg-slate-800" : "bg-white"} ${tall ? "h-[28rem]" : "h-[22rem]"}`}
+      className={`mx-auto flex w-full max-w-[20rem] flex-col overflow-hidden rounded-3xl text-ink shadow-xl shadow-slate-900/15 ring-1 ring-slate-900/10 ${dark ? "bg-slate-800" : "bg-white"} ${tall ? "h-[28rem]" : "h-[27rem]"}`}
     >
       {children}
     </div>
@@ -32,5 +32,5 @@ export function WhatsAppHeader({ subtitle = "online" }: { subtitle?: string }) {
 
 // WhatsApp's beige chat background, with room for the messages.
 export function WhatsAppScreen({ children }: { children: ReactNode }) {
-  return <div className="flex-1 space-y-2 overflow-hidden bg-[#efeae2] px-3 py-4 text-[13px] leading-5">{children}</div>;
+  return <div className="flex-1 space-y-2 overflow-hidden bg-[#efeae2] px-3 py-4 text-sm leading-6">{children}</div>;
 }

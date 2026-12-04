@@ -208,7 +208,7 @@ function MissedCall() {
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-b from-slate-400 to-slate-500 text-xs font-semibold text-white">DP</span>
             <span className="mt-1 text-[11px] font-medium">{missedCall.business}</span>
           </div>
-          <div className="flex-1 space-y-2 bg-white px-3 py-3 text-[13px] leading-5">
+          <div className="flex-1 space-y-2 bg-white px-3 py-3 text-sm leading-6">
             <p className="text-center text-[10px] text-slate-400">Text Message · Today 10:01</p>
             <Sms from="business">{missedCall.textBack}</Sms>
             <Sms from="caller">{missedCall.reply}</Sms>

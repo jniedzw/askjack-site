@@ -16,7 +16,7 @@ export default function WhatsAppPhone() {
               <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">PDF</span>
               <span className="truncate text-xs font-medium">Quote Q12.pdf</span>
             </span>
-            Draft quote Q12 saved: Bathroom for Mrs Patel, <strong>£1,497.50</strong>, 3 lines of work. Check it, then send FINAL Q12 for the version to send.
+            Draft quote Q12 saved: Bathroom for Mrs Patel, <strong>£1,497.50</strong>, 3 lines of work. Check it, then tap Make final (or send FINAL Q12).
           </Bubble>
           <Buttons labels={["Make final", "Change"]} />
         </WhatsAppScreen>
