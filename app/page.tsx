@@ -166,7 +166,7 @@ function Sms({ from, children }: { from: "business" | "caller"; children: React.
 
 function Step({ number, title, children }: { number: number; title: string; children: React.ReactNode }) {
   return (
-    <li className="flex flex-col">
+    <li className={`flex flex-col ${swipeCard}`}>
       <p className="flex items-center gap-3 font-bold">
         <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-brand text-sm text-white">{number}</span>
         {title}
@@ -176,10 +176,15 @@ function Step({ number, title, children }: { number: number; title: string; chil
   );
 }
 
+// On phones, a row of cards scrolls sideways (the next card peeks in, so it's clear you can swipe).
+// From the sm breakpoint up it's a normal three-column grid.
+const swipeRow = "-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0";
+const swipeCard = "w-[85%] flex-none snap-center sm:w-auto";
+
 // The missed-call text-back, start to finish: the call, the caller's text, and your alert.
 function MissedCall() {
   return (
-    <ol className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
+    <ol className={`mt-10 ${swipeRow}`}>
       <Step number={1} title="You can't get to the phone">
         <Phone dark label="A phone's lock screen showing a missed call">
           <div className="flex flex-1 flex-col bg-gradient-to-b from-slate-700 via-slate-800 to-slate-950 px-4 pt-8 text-white">
@@ -314,9 +319,9 @@ export default function Home() {
               On Pro, Jack does the rest of your admin too. Say it the way you&apos;d say it to a mate, and you check everything before it reaches a customer.
             </p>
             {/* Each column shares the grid's rows (subgrid), so icons, headings, text and chats all line up. */}
-            <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-3">
+            <div className={`mt-10 ${swipeRow} sm:gap-y-0`}>
               {examples.map(({ heading, blurb, icon, ...chat }) => (
-                <div key={heading} className="grid grid-rows-[auto_auto_auto_1fr] sm:row-span-4 sm:grid-rows-subgrid sm:gap-y-0">
+                <div key={heading} className={`grid grid-rows-[auto_auto_1fr_auto] sm:row-span-4 sm:grid-rows-subgrid ${swipeCard}`}>
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-100 text-brand">
                     <Icon path={icons[icon]} />
                   </span>
