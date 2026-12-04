@@ -2,42 +2,16 @@ import type { ReactNode } from "react";
 
 import { Avatar } from "./bubble";
 
-// A phone drawn in CSS: a dark frame, a camera pill and a status bar, with any screen inside.
-// Every phone picture on the site uses it, so they all match. `tall` is for the hero.
+// A cropped app screen: a rounded card with no phone around it, so the chat is the focus.
+// Every chat picture on the site uses it, so they all match. `tall` is for the hero.
 export function Phone({ children, dark = false, tall = false, label }: { children: ReactNode; dark?: boolean; tall?: boolean; label: string }) {
   return (
     <div
       role="img"
       aria-label={label}
-      className={`relative mx-auto flex w-full max-w-[18rem] flex-col overflow-hidden rounded-[2.75rem] border-[10px] border-slate-800 ${dark ? "bg-slate-700" : "bg-white"} text-ink shadow-2xl shadow-slate-900/30 ring-1 ring-slate-900/10 ${tall ? "h-[34rem]" : "h-[26rem]"}`}
+      className={`mx-auto flex w-full max-w-[20rem] flex-col overflow-hidden rounded-3xl text-ink shadow-xl shadow-slate-900/15 ring-1 ring-slate-900/10 ${dark ? "bg-slate-800" : "bg-white"} ${tall ? "h-[28rem]" : "h-[22rem]"}`}
     >
-      <StatusBar dark={dark} />
-      {/* The camera pill, over the status bar like a real phone. */}
-      <span aria-hidden="true" className="absolute left-1/2 top-2 h-5 w-20 -translate-x-1/2 rounded-full bg-black" />
-      <div className="flex min-h-0 flex-1 flex-col">{children}</div>
-    </div>
-  );
-}
-
-function StatusBar({ dark }: { dark: boolean }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`flex h-9 flex-none items-center justify-between px-6 pt-1 text-[11px] font-semibold ${dark ? "bg-transparent text-white" : "bg-white text-ink"}`}
-    >
-      <span>10:01</span>
-      <span className="flex items-center gap-1">
-        {/* Signal bars and a battery. */}
-        <span className="flex items-end gap-[2px]">
-          <span className="h-1 w-[3px] rounded-sm bg-current" />
-          <span className="h-1.5 w-[3px] rounded-sm bg-current" />
-          <span className="h-2 w-[3px] rounded-sm bg-current" />
-          <span className="h-2.5 w-[3px] rounded-sm bg-current" />
-        </span>
-        <span className="ml-1 h-2.5 w-5 rounded-[3px] border border-current p-[1px]">
-          <span className="block h-full w-3/4 rounded-[1px] bg-current" />
-        </span>
-      </span>
+      {children}
     </div>
   );
 }

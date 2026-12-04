@@ -182,7 +182,7 @@ function MissedCall() {
     <ol className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
       <Step number={1} title="You can't get to the phone">
         <Phone dark label="A phone's lock screen showing a missed call">
-          <div className="flex flex-1 flex-col bg-gradient-to-b from-slate-700 via-slate-800 to-slate-950 px-3 pt-5 text-white">
+          <div className="flex flex-1 flex-col bg-gradient-to-b from-slate-700 via-slate-800 to-slate-950 px-4 pt-8 text-white">
             <p className="text-center text-sm font-medium text-white/80">Thursday</p>
             <p className="text-center text-6xl font-semibold tracking-tight">10:01</p>
             <div className="mt-8 rounded-2xl bg-white/15 p-3 text-[13px] backdrop-blur">
