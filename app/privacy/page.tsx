@@ -21,6 +21,7 @@ const sections = [
       "If you call or text a tradesperson who uses Ask Jack: your phone number, the time of your call, whether we texted you back, and any text messages you send.",
       "If a tradesperson uses Ask Jack for your job: your name, address and phone number, details of the work, the quotes, invoices, bookings and payments for it, and any notes the tradesperson keeps to help with the job, such as how to get in or where to park.",
       "If you are a tradesperson using Ask Jack: your name, business name, business address, mobile number, bank details for your invoices, your prices, and the messages you send to Jack.",
+      "If you fill in our setup form before you start: the details above, plus your email address, your mobile network and type of phone, and any family and friends numbers you want left out of missed-call texts. We delete the form once your details are set up.",
       "If you log in to your Ask Jack page: one cookie that keeps you logged in. We don't use advertising or tracking cookies.",
       "If you visit askjack.uk: we count visits with Cloudflare Web Analytics, which shows us totals like pages viewed, country and device type. It uses no cookies and doesn't identify you.",
       "If you email us: your email address and what you send us.",
