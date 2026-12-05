@@ -74,7 +74,7 @@ const examples = [
     you: "Done J4",
     time: "11:32",
     jack: "Done: J4, Mrs Jones, boiler service. Nice one. Tap Make invoice to bill Mrs Jones for quote Q11.",
-    buttons: ["Send to customer", "Make invoice"],
+    buttons: ["Make invoice"],
   },
   {
     heading: "Get paid",
@@ -83,18 +83,19 @@ const examples = [
     title: "Who owes you",
     you: "Who owes me?",
     time: "19:05",
-    jack: "Who owes you:\nINV-0002: Mrs Patel, £1,497.50, 6 days overdue\nINV-0003: Mr Smith, £85.00\nTotal: £1,582.50\n\nTap Send reminders to text everyone overdue a polite reminder.",
+    jack: "Who owes you:\nINV-0002: Mrs Patel, £1,497.50, 6 days overdue\nINV-0003: Mr Smith, £85.00\nTotal: £1,582.50\n\nTap Send reminders to text everyone overdue a polite reminder, or send REMIND INV-0002 for one.",
     buttons: ["Send reminders"],
   },
 ];
 
 // The missed-call flow, with a made-up business and an Ofcom drama number (07700 900xxx).
-// The wording matches the app (admin.py's default text, main.py's alert and forward), so check it when those change.
+// The wording matches the app (admin.py's default text, the missed_call_alert WhatsApp template, and
+// main.py's forward, which comes by text from their Ask Jack number), so check it when those change.
 const missedCall = {
   business: "Dave's Plumbing",
   caller: "+447700900123",
   textBack: "Hi, it's Dave's Plumbing. Sorry we missed your call. What can we help with? We'll call you back today.",
-  reply: "Leaking tap under the sink. Any chance of Thursday?",
+  reply: "Leaking tap under the sink. Any chance of tomorrow?",
 };
 
 const extras = [
@@ -181,31 +182,49 @@ function Step({ number, title, children }: { number: number; title: string; chil
 const swipeRow = "-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0";
 const swipeCard = "w-[85%] flex-none snap-center sm:w-auto";
 
+const PHONE_ICON = "M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z";
+const TEXT_ICON = "M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.4c1 .3 2.1.4 3.2.4 5.5 0 10-3.6 10-8s-4.5-8-10-8Z";
+
+// A phone's lock screen on a Thursday morning, with notifications on it.
+function LockScreen({ time, label, footer, children }: { time: string; label: string; footer: string; children: React.ReactNode }) {
+  return (
+    <Phone dark label={label}>
+      <div className="flex flex-1 flex-col bg-gradient-to-b from-slate-700 via-slate-800 to-slate-950 px-4 pt-8 text-white">
+        <p className="text-center text-sm font-medium text-white/80">Thursday</p>
+        <p className="text-center text-6xl font-semibold tracking-tight">{time}</p>
+        <div className="mt-8 space-y-2">{children}</div>
+        <p className="mt-auto pb-6 text-center text-xs text-white/60">{footer}</p>
+      </div>
+    </Phone>
+  );
+}
+
+function Notification({ app, colour, icon, title, when = "now", children }: { app: string; colour: string; icon: string; title: string; when?: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-2xl bg-white/15 p-3 text-[13px] backdrop-blur">
+      <p className="flex items-center justify-between text-[11px] text-white/70">
+        <span className="flex items-center gap-1.5">
+          <span className={`flex h-4 w-4 items-center justify-center rounded ${colour}`}>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-2.5 w-2.5"><path d={icon} /></svg>
+          </span>
+          {app}
+        </span>
+        {when}
+      </p>
+      <p className="mt-1.5 font-semibold">{title}</p>
+      <p className="leading-5 text-white/80">{children}</p>
+    </div>
+  );
+}
+
 // The missed-call text-back, start to finish: the call, the caller's text, and your alert.
 function MissedCall() {
   return (
     <ol className={`mt-10 ${swipeRow}`}>
       <Step number={1} title="You can't get to the phone">
-        <Phone dark label="A phone's lock screen showing a missed call">
-          <div className="flex flex-1 flex-col bg-gradient-to-b from-slate-700 via-slate-800 to-slate-950 px-4 pt-8 text-white">
-            <p className="text-center text-sm font-medium text-white/80">Thursday</p>
-            <p className="text-center text-6xl font-semibold tracking-tight">10:01</p>
-            <div className="mt-8 rounded-2xl bg-white/15 p-3 text-[13px] backdrop-blur">
-              <p className="flex items-center justify-between text-[11px] text-white/70">
-                <span className="flex items-center gap-1.5">
-                  <span className="flex h-4 w-4 items-center justify-center rounded bg-[#34c759]">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-2.5 w-2.5"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" /></svg>
-                  </span>
-                  PHONE
-                </span>
-                now
-              </p>
-              <p className="mt-1.5 font-semibold">Missed Call</p>
-              <p className="text-white/80">+44 7700 900123</p>
-            </div>
-            <p className="mt-auto pb-6 text-center text-xs text-white/60">Up a ladder, under a sink, or driving.</p>
-          </div>
-        </Phone>
+        <LockScreen time="10:01" label="A phone's lock screen showing a missed call" footer="Up a ladder, under a sink, or driving.">
+          <Notification app="PHONE" colour="bg-[#34c759]" icon={PHONE_ICON} title="Missed Call">+44 7700 900123</Notification>
+        </LockScreen>
       </Step>
       <Step number={2} title="They get a text in seconds">
         <Phone label="The caller's phone, with a text from the business and their reply">
@@ -220,14 +239,15 @@ function MissedCall() {
           </div>
         </Phone>
       </Step>
-      <Step number={3} title="You get it all on WhatsApp">
-        <Phone label="Your WhatsApp, with Jack's missed-call alert and the caller's reply">
-          <WhatsAppHeader />
-          <WhatsAppScreen>
-            <Bubble from="jack" time="10:01">Missed call from {missedCall.caller}: we texted them back.</Bubble>
-            <Bubble from="jack" time="10:04">From {missedCall.caller}: {missedCall.reply}</Bubble>
-          </WhatsAppScreen>
-        </Phone>
+      <Step number={3} title="You hear about it straight away">
+        <LockScreen time="10:04" label="Your lock screen: Jack's missed-call alert on WhatsApp, and the caller's reply by text" footer="The alert comes on WhatsApp. Their reply comes by text.">
+          <Notification app="MESSAGES" colour="bg-[#34c759]" icon={TEXT_ICON} title="Ask Jack" when="now">
+            From {missedCall.caller}: {missedCall.reply}
+          </Notification>
+          <Notification app="WHATSAPP" colour="bg-[#25d366]" icon={TEXT_ICON} title="Jack" when="3m ago">
+            Missed call from {missedCall.caller}. Status: we texted them back. Sent by Ask Jack.
+          </Notification>
+        </LockScreen>
       </Step>
     </ol>
   );
