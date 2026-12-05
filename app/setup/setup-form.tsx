@@ -114,16 +114,16 @@ export default function SetupForm() {
       </Section>
 
       {plan === "Pro" && (
-        <Section title="Quotes and invoices" intro="Got an old invoice? Skip these and send us a photo of it instead: Jack reads the details off it.">
+        <Section title="Quotes and invoices" intro="All optional. Skip any you like: once you're set up, you can add them yourself. Send Jack a photo of an old invoice with the word SETUP and he reads your details off it, or fill them in on the Settings tab of your page.">
           <Field name="legal_name" label="Legal name" placeholder="Dave Smith t/a Dave's Plumbing" max={120} />
           <Field name="address" label="Business address" max={300} long />
           <Field name="customer_contact" label="Phone or email for customers" hint="Shown on your quotes and invoices." max={120} />
           <Field name="bank_details" label="Bank details for invoices" hint="Account name, sort code and account number." max={300} long />
           <Field name="last_invoice" label="Your last invoice number" hint="So the new ones carry on from it." inputMode="numeric" max={12} />
           <Field name="payment_days" label="Days customers get to pay" placeholder="14" inputMode="numeric" max={3} />
-          <Field name="colour" label="A colour you like" hint="For your quotes and invoices." placeholder="Navy blue" max={40} />
-          <Field name="review_link" label="Your Google review link" hint="If you'd like customers asked for reviews." type="url" placeholder="https://g.page/r/…" max={300} />
-          <Field name="prices" label="Your prices" hint="A few common jobs and what you charge, one a line. Or send us a photo of your price list." max={2000} long />
+          <Field name="colour" label="A colour you like" hint="For your quotes and invoices. You can pick it yourself later in Settings." placeholder="Navy blue" max={40} />
+          <Field name="review_link" label="Your Google review link" hint="If you'd like customers asked for reviews. You can add it yourself later in Settings." type="url" placeholder="https://g.page/r/…" max={300} />
+          <Field name="prices" label="Your prices" hint="A few common jobs and what you charge, one a line. Or add them yourself later: send Jack PRICES and your list, or a photo of it." max={2000} long />
         </Section>
       )}
 
