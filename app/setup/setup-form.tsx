@@ -107,7 +107,7 @@ export default function SetupForm() {
         <Field
           name="family_numbers"
           label="Family and friends numbers"
-          hint="These never get the text. One a line, with a name if you like."
+          hint="These never get the text. Type a few here if you like, or skip it: you can share them with us on WhatsApp, or we'll go through them on our call."
           max={1000}
           long
         />
