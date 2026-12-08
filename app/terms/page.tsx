@@ -19,8 +19,9 @@ const sections = [
   {
     heading: "1. What you get",
     body: [
-      "Starter, £49 a month: your own business phone number, a text back to callers you miss, an alert to you for each missed call, your customers' replies forwarded to you, and a family and friends list that never gets the text.",
-      "Pro, £99 a month: everything in Starter, plus Jack, your admin assistant on WhatsApp: logging and booking jobs, quotes and invoices from your messages, who owes you, a weekly update and a monthly round-up, and your own web page with your jobs, customers and money. Jack can also text your customers their quotes, one friendly follow-up about a quote, and polite payment reminders when you ask, a reminder the day before a booked job (unless you turn these off), and, only if they agree, one review request after a job.",
+      "Starter, £29 a month: your own business phone number, a text back to callers you miss, an alert to you for each missed call, your customers' replies forwarded to you, and a family and friends list that never gets the text.",
+      "Pro, £49 a month: everything in Starter, plus Jack, your admin assistant on WhatsApp: logging and booking jobs, quotes and invoices from your messages, saving enquiries you forward to him from your customers, who owes you, a weekly update and a monthly round-up, and your own web page with your jobs, customers and money. Jack can also text your customers their quotes, one friendly follow-up about a quote, and polite payment reminders when you ask.",
+      "Pro Plus, £69 a month: everything in Pro, plus the texts Jack sends by himself: a reminder to your customer the day before a booked job, a question to you about chasing quotes nobody has answered, and, only if they agree, one review request to your customer after a job. You can turn each of these off.",
     ],
   },
   {
