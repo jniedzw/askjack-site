@@ -45,7 +45,7 @@ const plans = [
       "Jobs and bookings on WhatsApp",
       "Quotes from a message, voice note or photo",
       "Invoices, who owes you, and payment reminders",
-      "Forward a customer's message and it's saved as a job",
+      "Forward a customer's WhatsApp to Jack and he saves it as a job",
       "Your own page with jobs and customers",
     ],
   },
