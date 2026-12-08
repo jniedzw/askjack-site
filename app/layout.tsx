@@ -11,13 +11,13 @@ const geistSans = Geist({
 export const metadata: Metadata = {
   title: "Ask Jack | AI admin on WhatsApp for tradespeople",
   description:
-    "Message Jack on WhatsApp and he logs your jobs, books them in, writes your quotes and invoices, and tells you who owes you. AI admin for UK tradespeople.",
+    "Your AI assistant for missed calls, bookings, quotes and invoices. All through WhatsApp. Admin sorted for UK tradespeople.",
   metadataBase: new URL("https://askjack.uk"),
   // How the link looks when shared. The picture comes from opengraph-image.tsx.
   openGraph: {
-    title: "Ask Jack: your admin, done on WhatsApp",
+    title: "Ask Jack: your business admin. Sorted by Jack.",
     description:
-      "Message Jack and he logs your jobs, books them in, writes your quotes and invoices, and tells you who owes you.",
+      "Your AI assistant for missed calls, bookings, quotes and invoices. All through WhatsApp.",
     url: "https://askjack.uk",
     siteName: "Ask Jack",
     locale: "en_GB",

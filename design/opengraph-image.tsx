@@ -11,7 +11,7 @@ const logo = `data:image/svg+xml;base64,${readFileSync(join(process.cwd(), "publ
 // To change the picture: copy this into app/, run npm run build, copy out/opengraph-image
 // to app/opengraph-image.png, and move this file back here.
 export const dynamic = "force-static";
-export const alt = "Ask Jack: your admin, done on WhatsApp";
+export const alt = "Ask Jack: your business admin. Sorted by Jack.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,8 +26,9 @@ export default function OpenGraphImage() {
           alignItems: "center",
           justifyContent: "space-between",
           padding: "70px 80px",
-          background: "linear-gradient(180deg, #fff7ed 0%, #ffffff 100%)",
-          color: "#0f172a",
+          // Navy with an orange glow, like the home page's hero.
+          background: "radial-gradient(circle at 85% 15%, #5a2a1c 0%, #0b1224 55%)",
+          color: "#ffffff",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", width: 600 }}>
@@ -37,12 +38,12 @@ export default function OpenGraphImage() {
             <div style={{ fontSize: 40, fontWeight: 800 }}>Ask Jack</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", marginTop: 44, fontSize: 64, fontWeight: 800, lineHeight: 1.1, letterSpacing: -1.5 }}>
-            <span>Your admin,</span>
-            <span>done on</span>
-            <span style={{ color: "#ea580c" }}>WhatsApp.</span>
+            <span>Your business</span>
+            <span>admin.</span>
+            <span style={{ color: "#fb923c" }}>Sorted by Jack.</span>
           </div>
-          <div style={{ marginTop: 28, fontSize: 28, color: "#64748b", lineHeight: 1.4 }}>
-            Jobs, bookings, quotes, invoices and who owes you, for UK tradespeople.
+          <div style={{ marginTop: 28, fontSize: 28, color: "#cbd5e1", lineHeight: 1.4 }}>
+            Missed calls, bookings, quotes and invoices. All through WhatsApp, for UK tradespeople.
           </div>
         </div>
 
@@ -52,9 +53,10 @@ export default function OpenGraphImage() {
             display: "flex",
             flexDirection: "column",
             borderRadius: 36,
-            border: "10px solid #0f172a",
+            border: "10px solid #1e293b",
             overflow: "hidden",
             background: "#efeae2",
+            color: "#0f172a",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 14, background: "#075e54", color: "white", padding: "22px 20px" }}>
@@ -67,8 +69,8 @@ export default function OpenGraphImage() {
               Quote Mrs Patel bathroom, 3 days, 650 materials
             </div>
             <div style={{ width: 290, background: "white", borderRadius: 14, padding: "12px 16px", display: "flex", flexDirection: "column" }}>
-              <span>Draft quote Q12 saved:</span>
-              <span>Bathroom for Mrs Patel,</span>
+              {/* Jack's real reply (whatsapp.py), shortened to fit. */}
+              <span>Quote for Mrs Patel ready to check (Q12): Bathroom,</span>
               <span style={{ fontWeight: 700 }}>£1,497.50</span>
             </div>
           </div>
