@@ -1,15 +1,29 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 
 import { Avatar } from "./bubble";
 
 // A cropped app screen: a rounded card with no phone around it, so the chat is the focus.
-// Every chat picture on the site uses it, so they all match. `tall` is for the hero.
-export function Phone({ children, dark = false, tall = false, label }: { children: ReactNode; dark?: boolean; tall?: boolean; label: string }) {
+// Every chat picture on the site uses it, so they all match. `tall` is for the hero,
+// `short` for the small feature cards.
+export function Phone({
+  children,
+  dark = false,
+  tall = false,
+  short = false,
+  label,
+}: {
+  children: ReactNode;
+  dark?: boolean;
+  tall?: boolean;
+  short?: boolean;
+  label: string;
+}) {
+  const height = tall ? "h-[30rem]" : short ? "h-auto" : "h-[27rem]";
   return (
     <div
       role="img"
       aria-label={label}
-      className={`mx-auto flex w-full max-w-[20rem] flex-col overflow-hidden rounded-3xl text-ink shadow-xl shadow-slate-900/15 ring-1 ring-slate-900/10 ${dark ? "bg-slate-800" : "bg-white"} ${tall ? "h-[28rem]" : "h-[27rem]"}`}
+      className={`mx-auto flex w-full max-w-[21rem] flex-col overflow-hidden rounded-[1.75rem] text-ink shadow-2xl shadow-slate-900/20 ring-1 ring-slate-900/10 ${dark ? "bg-slate-800" : "bg-white"} ${height}`}
     >
       {children}
     </div>
@@ -30,7 +44,11 @@ export function WhatsAppHeader({ subtitle = "online" }: { subtitle?: string }) {
   );
 }
 
-// WhatsApp's beige chat background, with room for the messages.
-export function WhatsAppScreen({ children }: { children: ReactNode }) {
-  return <div className="flex-1 space-y-2 overflow-hidden bg-[#efeae2] px-3 py-4 text-sm leading-6">{children}</div>;
+// WhatsApp's beige chat background, with room for the messages. The hero scrolls it (ref).
+export function WhatsAppScreen({ children, ref }: { children: ReactNode; ref?: Ref<HTMLDivElement> }) {
+  return (
+    <div ref={ref} className="flex-1 space-y-2 overflow-hidden bg-[#efeae2] px-3 py-4 text-sm leading-6">
+      {children}
+    </div>
+  );
 }
