@@ -32,8 +32,18 @@ export default function SetupForm() {
     event.preventDefault();
     setProblem("");
     setStatus("sending");
-    const answers = Object.fromEntries(new FormData(event.currentTarget));
+    const formData = new FormData(event.currentTarget);
+    // The ID photo goes on its own, first, as a file; everything else goes as text.
+    const idPhoto = formData.get("id_photo");
+    formData.delete("id_photo");
+    const answers = Object.fromEntries(formData);
     try {
+      if (idPhoto instanceof File && idPhoto.size > 0) {
+        const upload = new FormData();
+        upload.append("photo", idPhoto);
+        const sent = await fetch(`${API}/setup-form/${encodeURIComponent(code)}/id`, { method: "POST", body: upload });
+        if (!sent.ok) throw new Error((await sent.json()).error);
+      }
       const response = await fetch(`${API}/setup-form/${encodeURIComponent(code)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -109,6 +119,42 @@ export default function SetupForm() {
           max={1000}
           long
         />
+      </Section>
+
+      <Section
+        title="Your business number"
+        intro="We get you a new UK mobile number for your missed calls. UK phone rules (from Ofcom) say every number must be registered to the business that uses it, so our phone provider, Twilio, needs a few details."
+      >
+        <Field
+          name="id_address"
+          label="Your address"
+          hint="Where you live or work from. Only used to register your number, never shown to customers."
+          max={300}
+          long
+          required
+        />
+        <Field
+          name="public_page"
+          label="A public page for your business"
+          hint="Facebook, Instagram, Checkatrade, Google or your website. If you have one, that's usually all Twilio needs."
+          placeholder="facebook.com/yourbusiness"
+          max={300}
+        />
+        <label className="block">
+          <span className="font-semibold">
+            No page? A photo of your driving licence or passport
+          </span>
+          <span className="mt-0.5 block text-sm leading-6 text-muted">
+            Only needed if you haven&apos;t got a page above. It goes straight to Twilio to register your number, and we
+            delete our copy as soon as your number is set up (within 30 days at most).
+          </span>
+          <input
+            name="id_photo"
+            type="file"
+            accept="image/jpeg,image/png,application/pdf"
+            className="mt-2 block w-full text-sm text-muted file:mr-3 file:rounded-full file:border-0 file:bg-orange-50 file:px-4 file:py-2 file:font-semibold file:text-brand"
+          />
+        </label>
       </Section>
 
       {plan === "Pro" && (
