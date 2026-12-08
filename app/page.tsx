@@ -73,7 +73,7 @@ const examples = [
     title: "Finishing a job",
     you: "Done J4",
     time: "11:32",
-    jack: "Done: J4, Mrs Jones, boiler service. Nice one. Tap Make invoice to bill Mrs Jones for quote Q11.",
+    jack: "Done: Mrs Jones, boiler service. Nice one. Tap Make invoice to bill Mrs Jones.",
     buttons: ["Make invoice"],
   },
   {
@@ -99,7 +99,7 @@ const missedCall = {
 };
 
 const extras = [
-  { title: "Your own page", body: "Jobs, customers and money, on any phone or computer.", icon: "MONITOR" },
+  { title: "Your own page", body: "Today's jobs, missed calls, customers and money, on any phone or computer. Add it to your home screen and it opens like an app.", icon: "MONITOR" },
   { title: "More reviews", body: "Jack asks happy customers for a Google review.", icon: "STAR" },
 ];
 
@@ -351,18 +351,28 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <div className="mt-12 grid gap-6 border-t border-slate-200 pt-10 sm:grid-cols-2">
-              {extras.map((extra) => (
-                <div key={extra.title} className="flex gap-4">
-                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-orange-100 text-brand">
-                    <Icon path={icons[extra.icon]} />
-                  </span>
-                  <div>
-                    <h3 className="font-bold">{extra.title}</h3>
-                    <p className="mt-1 leading-7 text-muted">{extra.body}</p>
+            {/* My page beside the extras: a real screenshot, with made-up customers and Ofcom drama numbers. */}
+            <div className="mt-12 grid items-center gap-10 border-t border-slate-200 pt-10 sm:grid-cols-2">
+              <div className="grid gap-6">
+                {extras.map((extra) => (
+                  <div key={extra.title} className="flex gap-4">
+                    <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-orange-100 text-brand">
+                      <Icon path={icons[extra.icon]} />
+                    </span>
+                    <div>
+                      <h3 className="font-bold">{extra.title}</h3>
+                      <p className="mt-1 leading-7 text-muted">{extra.body}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+              <Image
+                src="/my-page-today.jpg"
+                alt="Ask Jack's own page on a phone: an overdue invoice, a missed call with a Call back button, and today's jobs with Call, Directions and Done"
+                width={780}
+                height={1250}
+                className="mx-auto w-full max-w-[20rem] rounded-3xl shadow-xl shadow-slate-900/15 ring-1 ring-slate-900/10"
+              />
             </div>
           </div>
         </section>
