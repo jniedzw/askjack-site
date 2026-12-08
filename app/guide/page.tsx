@@ -41,7 +41,7 @@ const sections: { heading: string; intro?: string; rows: Row[]; plan?: string }[
     intro: "Send the job and the price by typing, a voice note, or a photo of your notes with a caption.",
     rows: [
       ["New quote", "Jack sends back a draft PDF for you to check. Tap Change to fix anything in your own words."],
-      ["Make final", "Gives you the clean version, ready to go."],
+      ["Finish quote", "Gives you the clean version, ready to go."],
       ["Send to customer", "Jack texts them a link where they can see and accept it. You're told when they do. If Jack asks for their mobile, type it or share their contact."],
       ["Chase a quote", "No answer after 3 days? Jack asks if you'd like him to send one friendly follow-up. Or send NUDGE Q12 any time."],
       ["Make invoice", "Turns the quote into an invoice with your bank details. Tap Make an invoice in the Money menu and pick the quote, accepted ones first."],
@@ -63,12 +63,12 @@ const sections: { heading: string; intro?: string; rows: Row[]; plan?: string }[
   {
     heading: "5. Your own page",
     plan: "Pro",
-    intro: "Tap My page in Jack's More menu for a private link. It works once, so don't forward it.",
+    intro: "Tap My page in Jack's More menu for a private link. It works once, so don't forward it. You stay logged in as long as you use it at least once a month. To open it like an app, add it to your home screen: on an iPhone in Safari, tap Share then Add to Home Screen; on Android in Chrome, tap ⋮ then Add to Home screen.",
     rows: [
-      ["Today", "Your jobs, with Call and Directions buttons, and who owes you."],
-      ["Jobs", "Every job. Change the details or the booking, mark it done, or cancel it."],
-      ["Customers", "Everyone you've worked for, with their history and your notes, like a gate code."],
-      ["Money", "What's owed, what's paid this month, your open quotes, and every invoice as a PDF."],
+      ["Today", "Anything overdue, missed calls from the last 24 hours with a Call back button, today's jobs with Call and Directions, and what you're owed."],
+      ["Jobs", "Your week, or every job. Change the details or the booking, add photos, mark it done, or cancel it. Tap a free day to book a new job in."],
+      ["Customers", "Everyone you've worked for, with their history and your notes, like a gate code. If a customer asks you to remove their details, you can delete them here."],
+      ["Money", "What you're owed and how much of it is overdue, then your unpaid invoices (overdue ones first), paid ones and open quotes. Send, Mark as paid, or open the PDF."],
       ["Settings", "Your details, bank details and logo for quotes and invoices, your next invoice and quote numbers, and your prices. Paste in a whole price list at once."],
     ],
   },
@@ -76,7 +76,7 @@ const sections: { heading: string; intro?: string; rows: Row[]; plan?: string }[
 
 const goodToKnow = [
   "Jack never makes up a price. Prices come from you or your saved list, and you check every quote before it goes.",
-  "Send EXPORT any time for all your jobs, quotes and invoices as a spreadsheet, ready for your accountant.",
+  "Send EXPORT any time for all your jobs, quotes and invoices as a spreadsheet, ready for your accountant. For your job photos too, tap Download in Settings on My page.",
   "Jack only texts your customers about their own job. No marketing, ever.",
   "Stuck? Send HELP to Jack, or email hello@askjack.uk.",
   "To update your card, download receipts or cancel, use Manage subscription at the bottom of askjack.uk.",
