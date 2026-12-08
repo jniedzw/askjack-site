@@ -480,14 +480,14 @@ export default function Home() {
                     ))}
                   </ul>
                 </div>
-                <div className="flex items-end justify-center px-6 pt-2 sm:px-8">
+                <div className="flex items-center justify-center px-6 pb-8 pt-2 sm:px-8 lg:py-8">
                   <Image
                     src="/my-page-today.jpg"
                     alt="Ask Jack's own page on a phone: an overdue invoice, a missed call with a Call back button, and today's jobs with Call, Directions and Done"
                     width={780}
                     height={1250}
                     sizes="(min-width: 1024px) 18rem, 80vw"
-                    className="w-full max-w-[17rem] translate-y-6 rounded-t-3xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
+                    className="w-full max-w-[17rem] rounded-3xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
                   />
                 </div>
               </article>
