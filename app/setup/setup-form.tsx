@@ -16,11 +16,9 @@ export default function SetupForm() {
   const [problem, setProblem] = useState("");
 
   // Check the link works before showing the form, so nobody fills it in for nothing.
+  // A link with no code can't work, so that's decided while rendering, below, with no request.
   useEffect(() => {
-    if (!code) {
-      setStatus("bad-link");
-      return;
-    }
+    if (!code) return;
     fetch(`${API}/setup-form/${encodeURIComponent(code)}`)
       .then((response) => (response.ok ? response.json() : Promise.reject()))
       .then((data: { sent: boolean }) => {
@@ -52,14 +50,14 @@ export default function SetupForm() {
     }
   }
 
-  if (status === "checking") return <p className="mt-10 text-muted">Loading…</p>;
-  if (status === "bad-link") {
+  if (!code || status === "bad-link") {
     return (
       <Notice title="This link doesn't work">
         Please check you copied the whole link, or ask us for a new one at hello@askjack.uk.
       </Notice>
     );
   }
+  if (status === "checking") return <p className="mt-10 text-muted">Loading…</p>;
   if (status === "sent") {
     return (
       <Notice title="Thanks, that's everything">
