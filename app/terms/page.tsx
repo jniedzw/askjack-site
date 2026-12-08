@@ -42,7 +42,7 @@ const sections = [
   {
     heading: "5. Stopping",
     body: [
-      "You can stop at any time, for any reason, by telling us or by cancelling through the link in Stripe's emails. The service runs to the end of the month you've paid for, and there are no refunds for part months. Before it ends, we'll send you all your data as a spreadsheet and tell you how to cancel the call forwarding. Cancelling it also turns off your network voicemail, which your network can turn back on.",
+      "You can stop at any time, for any reason, by telling us or by cancelling through the link in Stripe's emails. The service runs to the end of the month you've paid for, and there are no refunds for part months. Before it ends, we'll send you all your data as a spreadsheet, with any job photos, and tell you how to cancel the call forwarding. Cancelling it also turns off your network voicemail, which your network can turn back on.",
       "We can end the service with 30 days' notice, or straight away if Ask Jack is used to break the law.",
     ],
   },
@@ -91,7 +91,7 @@ export default function Terms() {
         ← Back to Ask Jack
       </Link>
       <h1 className="mt-6 text-3xl font-extrabold tracking-tight">Terms</h1>
-      <p className="mt-2 text-sm text-muted">Last updated: 2 December 2026</p>
+      <p className="mt-2 text-sm text-muted">Last updated: 7 December 2026</p>
       {sections.map((section) => (
         <section key={section.heading} className="mt-8">
           <h2 className="text-lg font-bold">{section.heading}</h2>
