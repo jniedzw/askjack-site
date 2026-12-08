@@ -69,12 +69,10 @@ const icons = {
 };
 type IconName = keyof typeof icons;
 
-// The missed-call flow, with a made-up business and an Ofcom drama number (07700 900xxx).
-// The wording matches the app (admin.py's default text, the missed_call_alert WhatsApp template, and
-// main.py's forward, which comes by text from their Ask Jack number), so check it when those change.
+// The missed-call text-back, with a made-up business. The wording matches admin.py's default text,
+// so check it when that changes.
 const missedCall = {
   business: "Dave's Plumbing",
-  caller: "+447700900123",
   textBack: "Hi, it's Dave's Plumbing. Sorry we missed your call. What can we help with? We'll call you back today.",
   reply: "Leaking tap under the sink. Any chance of tomorrow?",
 };
@@ -141,8 +139,8 @@ function Heading({ eyebrow, title, children, light = false, center = false }: { 
 function MiniChat({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <Phone short label={label}>
-      <WhatsAppHeader />
-      <WhatsAppScreen>{children}</WhatsAppScreen>
+      <WhatsAppHeader small />
+      <WhatsAppScreen compact>{children}</WhatsAppScreen>
     </Phone>
   );
 }
@@ -161,11 +159,11 @@ function Sms({ from, children }: { from: "business" | "caller"; children: React.
 function TextThread({ initials, name, when, label, children }: { initials: string; name: string; when: string; label: string; children: React.ReactNode }) {
   return (
     <Phone short label={label}>
-      <div className="flex flex-none flex-col items-center border-b border-slate-200 bg-[#f6f6f6] pb-2 pt-2">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-b from-slate-400 to-slate-500 text-xs font-semibold text-white">{initials}</span>
-        <span className="mt-1 text-[11px] font-medium">{name}</span>
+      <div className="flex flex-none items-center gap-2 border-b border-slate-200 bg-[#f6f6f6] px-4 py-1.5">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-b from-slate-400 to-slate-500 text-[10px] font-semibold text-white">{initials}</span>
+        <span className="text-xs font-medium">{name}</span>
       </div>
-      <div className="flex-1 space-y-2 bg-white px-3 py-3 text-sm leading-6">
+      <div className="flex-1 space-y-2 bg-white px-3 py-3 text-[13px] leading-5">
         <p className="text-center text-[10px] text-slate-500">Text Message · {when}</p>
         {children}
       </div>
@@ -176,7 +174,7 @@ function TextThread({ initials, name, when, label, children }: { initials: strin
 // A made-up quote, the way Ask Jack's PDF lays it out: the trade's name and logo, the lines, the total.
 function QuotePaper() {
   return (
-    <div role="img" aria-label="A quote PDF with the business's name, the work and the total, and an Accept button for the customer" className="mx-auto w-full max-w-[21rem] rounded-2xl bg-white p-5 text-sm shadow-2xl shadow-slate-900/15 ring-1 ring-slate-900/10">
+    <div role="img" aria-label="A quote PDF with the business's name, the work and the total, and an Accept button for the customer" className="mx-auto w-full max-w-[21rem] rounded-2xl bg-white p-4 text-sm shadow-xl shadow-slate-900/15 ring-1 ring-slate-900/10">
       <div className="flex items-start justify-between">
         <div>
           <p className="font-bold">Dave&apos;s Plumbing</p>
@@ -184,8 +182,8 @@ function QuotePaper() {
         </div>
         <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-700 text-xs font-bold text-white">DP</span>
       </div>
-      <div className="mt-4 space-y-2 border-y border-slate-100 py-3">
-        {["w-3/4", "w-2/3", "w-1/2"].map((width) => (
+      <div className="mt-3 space-y-2 border-y border-slate-100 py-2.5">
+        {["w-3/4", "w-1/2"].map((width) => (
           <div key={width} className="flex items-center justify-between gap-4">
             <span className={`h-2 rounded-full bg-slate-200 ${width}`} />
             <span className="h-2 w-10 rounded-full bg-slate-200" />
@@ -196,122 +194,33 @@ function QuotePaper() {
         <span className="text-slate-500">Bathroom</span>
         <span className="text-lg font-extrabold">£1,497.50</span>
       </div>
-      <span className="mt-4 flex h-10 items-center justify-center rounded-lg bg-[#16a34a] font-semibold text-white">Accept</span>
+      <span className="mt-3 flex h-9 items-center justify-center rounded-lg bg-[#16a34a] font-semibold text-white">Accept</span>
     </div>
   );
 }
 
+// On phones each feature card takes most of the screen width, so the next one peeks in.
+const swipeCard = "w-[85%] flex-none snap-center md:w-auto";
+
 // One feature: icon, heading, a line of text, and a real-looking picture of it working.
 function Feature({ icon, title, plan, body, children, className = "" }: { icon: IconName; title: string; plan: string; body: string; children: React.ReactNode; className?: string }) {
   return (
-    <article className={`flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md ${className}`}>
-      <div className="p-6 sm:p-7">
+    <article className={`${swipeCard} flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md ${className}`}>
+      <div className="p-6">
         <div className="flex items-center justify-between gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-100 text-brand">
             <Icon name={icon} />
           </span>
           <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">{plan}</span>
         </div>
-        <h3 className="mt-5 text-xl font-bold tracking-tight">{title}</h3>
+        <h3 className="mt-4 text-xl font-bold tracking-tight">{title}</h3>
         <p className="mt-2 leading-7 text-muted">{body}</p>
       </div>
       {/* The picture sits on a soft panel at the bottom of the card. */}
-      <div className="mt-auto flex flex-1 items-end bg-gradient-to-b from-slate-50 to-slate-100 px-5 py-6 sm:px-7">
+      <div className="mt-auto flex flex-1 items-end bg-gradient-to-b from-slate-50 to-slate-100 px-5 py-5 sm:px-6">
         <div className="w-full">{children}</div>
       </div>
     </article>
-  );
-}
-
-// A phone's lock screen, with notifications on it.
-function LockScreen({ time, label, footer, children }: { time: string; label: string; footer: string; children: React.ReactNode }) {
-  return (
-    <Phone dark label={label}>
-      <div className="flex flex-1 flex-col bg-gradient-to-b from-slate-700 via-slate-800 to-slate-950 px-4 pt-8 text-white">
-        <p className="text-center text-sm font-medium text-white/80">Thursday</p>
-        <p className="text-center text-6xl font-semibold tracking-tight">{time}</p>
-        <div className="mt-8 space-y-2">{children}</div>
-        <p className="mt-auto pb-6 text-center text-xs text-white/70">{footer}</p>
-      </div>
-    </Phone>
-  );
-}
-
-const PHONE_ICON = "M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z";
-const TEXT_ICON = "M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.4c1 .3 2.1.4 3.2.4 5.5 0 10-3.6 10-8s-4.5-8-10-8Z";
-
-function Notification({ app, colour, icon, title, when = "now", children }: { app: string; colour: string; icon: string; title: string; when?: string; children: React.ReactNode }) {
-  return (
-    <div className="rounded-2xl bg-white/15 p-3 text-[13px] backdrop-blur">
-      <p className="flex items-center justify-between text-[11px] text-white/70">
-        <span className="flex items-center gap-1.5">
-          <span className={`flex h-4 w-4 items-center justify-center rounded ${colour}`}>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-2.5 w-2.5"><path d={icon} /></svg>
-          </span>
-          {app}
-        </span>
-        {when}
-      </p>
-      <p className="mt-1.5 font-semibold">{title}</p>
-      <p className="leading-5 text-white/85">{children}</p>
-    </div>
-  );
-}
-
-// The missed-call text-back, start to finish: the call, the caller's text, and your alert.
-// On phones the three pictures swipe sideways inside their own row; the page itself never scrolls sideways.
-function MissedCallFlow() {
-  const steps = [
-    {
-      title: "You can't get to the phone",
-      picture: (
-        <LockScreen time="10:01" label="A phone's lock screen showing a missed call" footer="Up a ladder, under a sink, or driving.">
-          <Notification app="PHONE" colour="bg-[#34c759]" icon={PHONE_ICON} title="Missed Call">+44 7700 900123</Notification>
-        </LockScreen>
-      ),
-    },
-    {
-      title: "They get a text in seconds",
-      picture: (
-        <Phone label="The caller's phone, with a text from the business and their reply">
-          <div className="flex flex-none flex-col items-center border-b border-slate-200 bg-[#f6f6f6] pb-2 pt-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-b from-slate-400 to-slate-500 text-xs font-semibold text-white">DP</span>
-            <span className="mt-1 text-[11px] font-medium">{missedCall.business}</span>
-          </div>
-          <div className="flex-1 space-y-2 bg-white px-3 py-3 text-sm leading-6">
-            <p className="text-center text-[10px] text-slate-500">Text Message · Today 10:01</p>
-            <Sms from="business">{missedCall.textBack}</Sms>
-            <Sms from="caller">{missedCall.reply}</Sms>
-          </div>
-        </Phone>
-      ),
-    },
-    {
-      title: "You hear about it straight away",
-      picture: (
-        <LockScreen time="10:04" label="Your lock screen: Jack's missed-call alert on WhatsApp, and the caller's reply by text" footer="The alert comes on WhatsApp. Their reply comes by text.">
-          <Notification app="MESSAGES" colour="bg-[#34c759]" icon={TEXT_ICON} title="Ask Jack" when="now">
-            From {missedCall.caller}: {missedCall.reply}
-          </Notification>
-          <Notification app="WHATSAPP" colour="bg-[#25d366]" icon={TEXT_ICON} title="Jack" when="3m ago">
-            Missed call from {missedCall.caller}. Status: we texted them back. Sent by Ask Jack.
-          </Notification>
-        </LockScreen>
-      ),
-    },
-  ];
-  return (
-    <ol className="-mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0">
-      {steps.map((step, index) => (
-        <li key={step.title} className="w-[82%] flex-none snap-center sm:w-auto">
-          <p className="mb-5 flex items-center gap-3 font-bold">
-            <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-brand text-sm text-white">{index + 1}</span>
-            {step.title}
-          </p>
-          {step.picture}
-        </li>
-      ))}
-    </ol>
   );
 }
 
@@ -374,11 +283,11 @@ export default function Home() {
 
         {/* How it works */}
         <section id="how" className="bg-white">
-          <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
+          <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
             <Heading eyebrow="How it works" title="Up and running in three steps" center>
               No app to install. If you can send a WhatsApp, you can use Jack.
             </Heading>
-            <ol className="mt-14 grid gap-6 md:grid-cols-3">
+            <ol className="mt-10 grid gap-5 md:grid-cols-3">
               {starting.map((step, index) => (
                 <li key={step.title} className="relative rounded-3xl border border-slate-200 bg-slate-50 p-7">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-lg font-bold text-white">{index + 1}</span>
@@ -392,12 +301,14 @@ export default function Home() {
 
         {/* Features */}
         <section id="features" className="bg-slate-50">
-          <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
+          <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
             <Heading eyebrow="Features" title="Everything off your plate, from the first call to getting paid">
               Message Jack the way you&apos;d say it to a mate, by text, voice note or photo. You check everything before it reaches a customer.
             </Heading>
 
-            <div className="mt-14 grid gap-6 lg:grid-cols-6">
+            <p className="mt-8 text-sm font-medium text-muted md:hidden">Swipe to see them all &rarr;</p>
+            {/* On phones the cards swipe sideways in their own row, so the page stays short. The page itself never scrolls sideways. */}
+            <div className="-mx-5 mt-4 flex items-start snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:mt-10 md:grid md:items-stretch md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-6">
               <Feature
                 className="lg:col-span-3"
                 icon="PHONE"
@@ -462,7 +373,7 @@ export default function Home() {
               </Feature>
 
               {/* My page: a real screenshot, with made-up customers and Ofcom drama numbers. */}
-              <article className="grid overflow-hidden rounded-3xl bg-ink text-white shadow-sm lg:col-span-4 lg:grid-cols-2">
+              <article className={`${swipeCard} grid overflow-hidden rounded-3xl bg-ink text-white shadow-sm md:col-span-2 md:grid-cols-2 lg:col-span-4`}>
                 <div className="p-6 sm:p-8">
                   <div className="flex items-center justify-between gap-3">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-brand-light">
@@ -487,7 +398,7 @@ export default function Home() {
                     width={780}
                     height={1250}
                     sizes="(min-width: 1024px) 18rem, 80vw"
-                    className="w-full max-w-[17rem] rounded-3xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
+                    className="w-full max-w-[15rem] rounded-3xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
                   />
                 </div>
               </article>
@@ -510,24 +421,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* The missed-call flow in full */}
-        <section className="bg-white">
-          <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
-            <Heading eyebrow="On both plans" title="Never lose a job to a missed call">
-              Calls ring you as normal first. Only the ones you don&apos;t answer come to Jack.
-            </Heading>
-            <MissedCallFlow />
-          </div>
-        </section>
-
         {/* Calculator */}
         <section className="relative overflow-hidden bg-ink">
           <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-brand/25 blur-3xl" />
-          <div className="relative mx-auto w-full max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
+          <div className="relative mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
             <Heading eyebrow="Missed-call calculator" title="What are missed calls costing you?" light>
               Move the sliders or type your own numbers.
             </Heading>
-            <div className="mt-12">
+            <div className="mt-10">
               <Calculator />
             </div>
           </div>
@@ -535,7 +436,7 @@ export default function Home() {
 
         {testimonials.length > 0 && (
           <section>
-            <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
+            <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
               <h2 className="text-3xl font-extrabold tracking-tight">What trades say</h2>
               <div className="mt-8 grid gap-6 sm:grid-cols-2">
                 {testimonials.map((testimonial) => (
@@ -553,11 +454,11 @@ export default function Home() {
 
         {/* Pricing */}
         <section id="pricing" data-has-trial className="bg-white">
-          <div className="mx-auto w-full max-w-5xl px-5 py-20 sm:px-6 sm:py-28">
+          <div className="mx-auto w-full max-w-5xl px-5 py-16 sm:px-6 sm:py-20">
             <Heading eyebrow="Pricing" title="Simple pricing" center>
               30 days free on either plan. No contract. No VAT on top.
             </Heading>
-            <div className="mt-14 grid items-stretch gap-6 md:grid-cols-2">
+            <div className="mt-10 grid items-stretch gap-6 md:grid-cols-2">
               {plans.map((plan) => {
                 const main = plan.key === "pro";
                 return (
@@ -598,7 +499,7 @@ export default function Home() {
 
         {/* FAQs */}
         <section id="questions" className="bg-slate-50">
-          <div className="mx-auto w-full max-w-3xl px-5 py-20 sm:px-6 sm:py-28">
+          <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-6 sm:py-20">
             <Heading eyebrow="FAQs" title="Questions, answered" center />
             <Questions />
             <div data-has-trial className="mt-10 flex flex-col items-center gap-3 rounded-3xl border border-slate-200 bg-white p-8 text-center">
@@ -611,7 +512,7 @@ export default function Home() {
         {/* Closing */}
         <section data-has-trial className="relative overflow-hidden bg-night">
           <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-brand/25 blur-3xl" />
-          <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center px-5 py-20 text-center sm:px-6 sm:py-28">
+          <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center px-5 py-16 text-center sm:px-6 sm:py-20">
             <h2 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Get your evenings back.</h2>
             <p className="mt-5 max-w-xl text-lg leading-8 text-slate-300">
               Let Jack handle the admin while you focus on running your business.
