@@ -13,16 +13,17 @@ import { Bubble, Buttons } from "./ui/bubble";
 
 // Switch to true once the business address is in Stripe. The plan buttons then go straight to
 // Stripe's payment pages: 30 days free, card taken, nothing charged until the trial ends.
+// Each plan needs a new payment link at its new price before then (the old £49 and £99 links are retired).
 const PAYMENTS_LIVE = false;
 
 const plans = [
   {
     key: "starter",
     name: "Starter",
-    price: 49,
+    price: 29,
     tag: "Missed calls only",
     blurb: "Never lose a job to a missed call.",
-    stripe: "https://buy.stripe.com/5kQ8wQ0f64cZeB49Es8ww00",
+    stripe: "",
     email: "mailto:hello@askjack.uk?subject=Starting%20Ask%20Jack%20Starter",
     features: [
       "Your own business number",
@@ -35,18 +36,34 @@ const plans = [
   {
     key: "pro",
     name: "Pro",
-    price: 99,
+    price: 49,
     tag: "Recommended",
     blurb: "Jack runs your admin, start to finish.",
-    stripe: "https://buy.stripe.com/cNi8wQ7HydNz78C6sg8ww01",
+    stripe: "",
     email: "mailto:hello@askjack.uk?subject=Starting%20Ask%20Jack%20Pro",
     features: [
       "Everything in Starter",
       "Jobs and bookings on WhatsApp",
       "Quotes from a message, voice note or photo",
-      "Invoices, who owes you, and reminders",
-      "Review requests after the job",
+      "Invoices, who owes you, and payment reminders",
+      "Forward a customer's message and it's saved as a job",
       "Your own page with jobs and customers",
+    ],
+  },
+  {
+    key: "plus",
+    name: "Pro Plus",
+    price: 69,
+    tag: "Runs itself",
+    blurb: "Jack texts your customers for you.",
+    stripe: "",
+    email: "mailto:hello@askjack.uk?subject=Starting%20Ask%20Jack%20Pro%20Plus",
+    features: [
+      "Everything in Pro",
+      "A reminder text the day before each job",
+      "A nudge about quotes nobody's answered",
+      "Google review requests after the job",
+      "Turn any of them off whenever you like",
     ],
   },
 ];
@@ -454,11 +471,11 @@ export default function Home() {
 
         {/* Pricing */}
         <section id="pricing" data-has-trial className="bg-white">
-          <div className="mx-auto w-full max-w-5xl px-5 py-16 sm:px-6 sm:py-20">
+          <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
             <Heading eyebrow="Pricing" title="Simple pricing" center>
-              30 days free on either plan. No contract. No VAT on top.
+              30 days free on any plan. No contract. No VAT on top.
             </Heading>
-            <div className="mt-10 grid items-stretch gap-6 md:grid-cols-2">
+            <div className="mt-10 grid items-stretch gap-6 md:grid-cols-3">
               {plans.map((plan) => {
                 const main = plan.key === "pro";
                 return (

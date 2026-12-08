@@ -98,8 +98,12 @@ export default function SetupForm() {
         <Choice
           name="plan"
           label="Which plan?"
-          options={["Starter", "Pro"]}
-          hints={{ Starter: "Missed calls only, £49 a month", Pro: "Everything, with Jack on WhatsApp, £99 a month" }}
+          options={["Starter", "Pro", "Pro Plus"]}
+          hints={{
+            Starter: "Missed calls only, £29 a month",
+            Pro: "Jack on WhatsApp: jobs, quotes and invoices, £49 a month",
+            "Pro Plus": "Pro, plus reminders, quote follow-ups and review requests, £69 a month",
+          }}
           onChange={setPlan}
         />
       </Section>
@@ -157,7 +161,7 @@ export default function SetupForm() {
         </label>
       </Section>
 
-      {plan === "Pro" && (
+      {(plan === "Pro" || plan === "Pro Plus") && (
         <Section title="Quotes and invoices" intro="All optional. Skip any you like: once you're set up, you can add them yourself. Send Jack a photo of an old invoice with the word SETUP and he reads your details off it, or fill them in on the Settings tab of your page.">
           <Field name="legal_name" label="Legal name" placeholder="Dave Smith t/a Dave's Plumbing" max={120} />
           <Field name="address" label="Business address" max={300} long />

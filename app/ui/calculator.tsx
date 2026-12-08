@@ -6,7 +6,7 @@ import { useId, useState } from "react";
 const JOBS_PER_CALL = 0.2;
 const WEEKS_PER_YEAR = 52;
 // The Pro plan's monthly price, for "pays for itself".
-const PRO_PRICE = 99;
+const PRO_PRICE = 49;
 
 function toNumber(value: string) {
   const number = Number(value);
