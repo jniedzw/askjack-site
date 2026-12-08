@@ -13,7 +13,6 @@ import { Bubble, Buttons } from "./ui/bubble";
 
 // Switch to true once the business address is in Stripe. The plan buttons then go straight to
 // Stripe's payment pages: 30 days free, card taken, nothing charged until the trial ends.
-// Each plan needs a new payment link at its new price before then (the old £49 and £99 links are retired).
 const PAYMENTS_LIVE = false;
 
 const plans = [
@@ -23,7 +22,7 @@ const plans = [
     price: 29,
     tag: "Missed calls only",
     blurb: "Never lose a job to a missed call.",
-    stripe: "",
+    stripe: "https://buy.stripe.com/9B600kbXO4cZeB4aIw8ww04",
     email: "mailto:hello@askjack.uk?subject=Starting%20Ask%20Jack%20Starter",
     features: [
       "Your own business number",
@@ -39,7 +38,7 @@ const plans = [
     price: 49,
     tag: "Recommended",
     blurb: "Jack runs your admin, start to finish.",
-    stripe: "",
+    stripe: "https://buy.stripe.com/4gMcN68LC6l7boS7wk8ww03",
     email: "mailto:hello@askjack.uk?subject=Starting%20Ask%20Jack%20Pro",
     features: [
       "Everything in Starter",
@@ -56,7 +55,7 @@ const plans = [
     price: 69,
     tag: "Runs itself",
     blurb: "Jack texts your customers for you.",
-    stripe: "",
+    stripe: "https://buy.stripe.com/aFa5kE0f610N50u9Es8ww02",
     email: "mailto:hello@askjack.uk?subject=Starting%20Ask%20Jack%20Pro%20Plus",
     features: [
       "Everything in Pro",
