@@ -144,26 +144,34 @@ export default function Questions() {
   const shown = words || showAll ? matching : matching.slice(0, SHOWN_AT_FIRST);
 
   return (
-    <div className="mt-8">
-      <input
-        type="search"
-        value={search}
-        onChange={(event) => setSearch(event.target.value)}
-        placeholder="Search questions, like holiday or VAT"
-        aria-label="Search questions"
-        className="h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-base outline-none transition focus:border-brand focus:ring-2 focus:ring-orange-200"
-      />
+    <div className="mt-10">
+      <div className="relative">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          type="search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Search questions, like holiday or VAT"
+          aria-label="Search questions"
+          className="h-14 w-full rounded-2xl border border-slate-300 bg-white pl-12 pr-4 text-base shadow-sm outline-none transition focus:border-brand focus:ring-4 focus:ring-orange-100"
+        />
+      </div>
 
       {shown.length > 0 ? (
-        <div className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+        <div className="mt-4 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           {shown.map((item) => (
             // Opened when searching, so the answer shows straight away.
-            <details key={item.question} open={Boolean(words)} className="group px-5 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+            <details key={item.question} open={Boolean(words)} className="group">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold transition hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
                 {item.question}
-                <span className="text-xl text-brand transition group-open:rotate-45" aria-hidden="true">+</span>
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="h-5 w-5 flex-none text-brand transition group-open:rotate-180">
+                  <path fillRule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clipRule="evenodd" />
+                </svg>
               </summary>
-              <p className="mt-2 leading-7 text-muted">{item.answer}</p>
+              <p className="-mt-1 px-5 pb-5 leading-7 text-muted">{item.answer}</p>
             </details>
           ))}
         </div>
@@ -179,7 +187,7 @@ export default function Questions() {
         <button
           type="button"
           onClick={() => setShowAll(true)}
-          className="mt-4 font-semibold text-ink hover:text-brand"
+          className="mt-4 inline-flex min-h-11 items-center rounded-full px-1 font-semibold text-ink hover:text-brand"
         >
           Show all {questions.length} questions &darr;
         </button>
