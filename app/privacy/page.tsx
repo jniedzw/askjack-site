@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import PageShell from "../ui/page-shell";
 
 export const metadata: Metadata = {
   title: "Privacy policy | Ask Jack",
@@ -72,12 +72,7 @@ const sections = [
 
 export default function Privacy() {
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-12">
-      <Link href="/" className="text-sm font-medium text-brand">
-        ← Back to Ask Jack
-      </Link>
-      <h1 className="mt-6 text-3xl font-extrabold tracking-tight">Privacy policy</h1>
-      <p className="mt-2 text-sm text-muted">Last updated: 7 December 2026</p>
+    <PageShell eyebrow="Legal" title="Privacy policy" intro={<p className="text-base">Last updated: 7 December 2026</p>}>
       {sections.map((section) => (
         <section key={section.heading} className="mt-8">
           <h2 className="text-lg font-bold">{section.heading}</h2>
@@ -88,6 +83,6 @@ export default function Privacy() {
           ))}
         </section>
       ))}
-    </main>
+    </PageShell>
   );
 }

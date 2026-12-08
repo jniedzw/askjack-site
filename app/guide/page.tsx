@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+
+import PageShell from "../ui/page-shell";
 
 export const metadata: Metadata = {
   title: "How to use Ask Jack | Ask Jack",
@@ -84,14 +85,11 @@ const goodToKnow = [
 
 export default function Guide() {
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-12">
-      <Link href="/" className="text-sm font-medium text-brand">
-        ← Back to Ask Jack
-      </Link>
-      <h1 className="mt-6 text-3xl font-extrabold tracking-tight">How to use Ask Jack</h1>
-      <p className="mt-2 leading-7 text-muted">
-        Everything in one place. No app to learn: it all happens on your phone and in WhatsApp.
-      </p>
+    <PageShell
+      eyebrow="Guide"
+      title="How to use Ask Jack"
+      intro="Everything in one place. No app to learn: it all happens on your phone and in WhatsApp."
+    >
 
       {sections.map((section) => (
         <section key={section.heading} className="mt-10">
@@ -104,7 +102,7 @@ export default function Guide() {
             )}
           </h2>
           {section.intro && <p className="mt-2 leading-7 text-muted">{section.intro}</p>}
-          <dl className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+          <dl className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-sm">
             {section.rows.map(([title, text]) => (
               <div key={title} className="grid gap-1 px-5 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
                 <dt className="font-semibold">{title}</dt>
@@ -126,6 +124,6 @@ export default function Guide() {
           ))}
         </ul>
       </section>
-    </main>
+    </PageShell>
   );
 }

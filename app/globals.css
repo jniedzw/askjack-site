@@ -7,6 +7,8 @@
   /* The logo's orange. Only for big headings, where 3:1 contrast is enough. */
   --color-brand-bright: #ea580c;
   --color-ink: #0f172a;
+  /* The hero and footer: a touch deeper than ink, so white cards stand out on it. */
+  --color-night: #0b1224;
   --color-muted: #475569;
   --font-sans: var(--font-geist-sans);
 }
@@ -16,9 +18,35 @@ body {
   color: var(--color-ink);
 }
 
-/* Menu links glide to their section, unless someone has asked their phone to reduce motion. */
+/* A clear orange ring on whatever has keyboard focus. */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* A new chat message slides up softly, like WhatsApp. */
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Menu links glide to their section, and things move, unless someone has asked their phone to reduce motion. */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
+  .animate-message {
+    animation: message-in 0.35s ease-out both;
+  }
+}
+
+/* The sections a menu link jumps to stop below the sticky header, not under it. */
+section[id] {
+  scroll-margin-top: 4.5rem;
 }
