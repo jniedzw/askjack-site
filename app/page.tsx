@@ -328,7 +328,7 @@ export default function Home() {
               <Feature
                 className="lg:col-span-3"
                 icon="PHONE"
-                plan="Starter and Pro"
+                plan="Every plan"
                 title="Missed calls, texted back"
                 body="Calls ring you as normal first. The ones you can't answer get a text from your business in seconds, and you get an alert."
               >
@@ -343,7 +343,7 @@ export default function Home() {
                 icon="CALENDAR"
                 plan="Pro"
                 title="Jobs and your diary"
-                body="Log and book jobs with a message or a voice note. Customers get a reminder the day before."
+                body="Log and book jobs with a message or a voice note. On Pro Plus, customers get a reminder the day before."
               >
                 <MiniChat label="A WhatsApp chat with Jack: booking a job">
                   <Bubble from="you" time="07:15">Book Mrs Jones, boiler service, Tuesday 9am</Bubble>
@@ -422,7 +422,7 @@ export default function Home() {
               <Feature
                 className="lg:col-span-2"
                 icon="STAR"
-                plan="Pro"
+                plan="Pro Plus"
                 title="More reviews"
                 body="Customers who tick the box when they accept get one polite text after the job, asking for a Google review."
               >
