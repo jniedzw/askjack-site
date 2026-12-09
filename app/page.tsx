@@ -11,9 +11,9 @@ import { trialLink } from "./ui/links";
 import { Phone, WhatsAppHeader, WhatsAppScreen } from "./ui/phone";
 import { Bubble, Buttons } from "./ui/bubble";
 
-// Switch to true once the business address is in Stripe. The plan buttons then go straight to
-// Stripe's payment pages: 30 days free, card taken, nothing charged until the trial ends.
-const PAYMENTS_LIVE = false;
+// The plan buttons go straight to Stripe's payment pages: 30 days free, card taken, nothing charged
+// until the trial ends. Set to false to send people to email instead.
+const PAYMENTS_LIVE = true;
 
 const plans = [
   {
