@@ -54,8 +54,9 @@ export default function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <p className="mx-auto w-full max-w-6xl px-5 py-6 text-xs leading-5 sm:px-6">
-          &copy; 2026 Ask Jack. Run by a sole trader based in Liverpool, UK. Registered with the
-          Information Commissioner&apos;s Office, number ZC288840.
+          &copy; 2026 Ask Jack. Run by a sole trader based in Liverpool, UK: Level One, Basecamp Liverpool,
+          49 Jamaica Street, Liverpool L1 0AH. Registered with the Information Commissioner&apos;s Office, number
+          ZC288840.
         </p>
       </div>
     </footer>

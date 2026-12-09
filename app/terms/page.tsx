@@ -13,7 +13,7 @@ const sections = [
   {
     heading: "Who these terms are between",
     body: [
-      "Ask Jack is run by James Niedzwiecki, a sole trader based in Liverpool, UK (\"Ask Jack\", \"we\"). These terms are between us and the business using Ask Jack (\"you\"). When you start, you'll also sign them, together with our data processing agreement.",
+      "Ask Jack is run by James Niedzwiecki, a sole trader based in Liverpool, UK (\"Ask Jack\", \"we\"). Our business address is Level One, Basecamp Liverpool, 49 Jamaica Street, Liverpool L1 0AH. These terms are between us and the business using Ask Jack (\"you\"). When you start, you'll also sign them, together with our data processing agreement.",
     ],
   },
   {

@@ -10,7 +10,7 @@ const sections = [
   {
     heading: "Who we are",
     body: [
-      "Ask Jack is run by James Niedzwiecki, a sole trader based in Liverpool, UK. You can contact us at hello@askjack.uk.",
+      "Ask Jack is run by James Niedzwiecki, a sole trader based in Liverpool, UK. Our business address is Level One, Basecamp Liverpool, 49 Jamaica Street, Liverpool L1 0AH. You can contact us at hello@askjack.uk.",
       "We're registered with the Information Commissioner's Office (ICO), the UK's data protection regulator. Our registration number is ZC288840.",
       "Ask Jack provides missed-call text-back and admin tools for tradespeople. If you ring a tradesperson who uses Ask Jack, that tradesperson decides how your details are used for their business, and we handle them on their behalf. For tradespeople who use our service, and people who contact us directly, we decide how the information is used.",
     ],
