@@ -42,7 +42,7 @@ const sections: { heading: string; intro?: string; rows: Row[]; plan?: string }[
     plan: "Pro",
     intro: "Send the job and the price by typing, a voice note, or a photo of your notes with a caption.",
     rows: [
-      ["New quote", "Jack sends back a draft PDF for you to check. Tap Change to fix anything in your own words."],
+      ["New quote", "Jack sends back a draft PDF for you to check. Tap Change to fix anything in your own words. Then reply SEND and Jack texts it to the customer, or forward the PDF yourself on WhatsApp or email."],
       ["Finish quote", "Gives you the clean version, ready to go."],
       ["Send to customer", "Jack texts them a link where they can see and accept it. You're told when they do. If Jack asks for their mobile, type it or share their contact."],
       ["Chase a quote", "Send NUDGE Q12 and Jack sends the customer one friendly follow-up. On Pro Plus, he also asks you about quotes with no answer after 3 days."],

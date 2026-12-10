@@ -358,7 +358,7 @@ export default function Home() {
                 icon="DOC"
                 plan="Pro"
                 title="Quotes written for you"
-                body="Say the job in a message or voice note. Jack writes a professional quote with your logo, prices it from your rates, and texts it to the customer when you're happy. They accept with a tap."
+                body="Say the job in a message or voice note. Jack writes a professional quote with your logo, prices it from your rates, and texts it to the customer when you're happy, or you forward the PDF yourself. They accept with a tap."
               >
                 <QuotePaper />
               </Feature>
