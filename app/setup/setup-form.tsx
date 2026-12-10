@@ -102,7 +102,7 @@ export default function SetupForm() {
           hints={{
             Starter: "Missed calls only, £29 a month",
             Pro: "Jack on WhatsApp: jobs, quotes and invoices, £49 a month",
-            "Pro Plus": "Pro, plus reminders, quote follow-ups and review requests, £69 a month",
+            "Pro Plus": "Pro, plus payment reminders, quote follow-ups, day-before reminders and review requests, £69 a month",
           }}
           onChange={setPlan}
         />

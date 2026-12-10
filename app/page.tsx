@@ -42,9 +42,10 @@ const plans = [
     email: "mailto:hello@askjack.uk?subject=Starting%20Ask%20Jack%20Pro",
     features: [
       "Everything in Starter",
+      "Quotes written for you: say the job, Jack makes the PDF",
+      "Invoices in one tap: straight from the quote",
+      "Get paid: see who owes you and remind them in one tap",
       "Jobs and bookings on WhatsApp",
-      "Quotes from a message, voice note or photo",
-      "Invoices, who owes you, and payment reminders",
       "Forward a customer's WhatsApp to Jack and he saves it as a job",
       "Your own page with jobs and customers",
     ],
@@ -53,16 +54,17 @@ const plans = [
     key: "plus",
     name: "Pro Plus",
     price: 69,
-    tag: "Runs itself",
-    blurb: "Jack chases your customers for you, so you win more work. One extra job a month pays for it.",
+    tag: "Jack chases for you",
+    blurb: "Jack follows up by himself, so you get paid sooner and win more work. One extra job a month pays for it.",
     stripe: "https://buy.stripe.com/aFa5kE0f610N50u9Es8ww02",
     email: "mailto:hello@askjack.uk?subject=Starting%20Ask%20Jack%20Pro%20Plus",
     features: [
       "Everything in Pro",
+      "Get paid sooner: Jack chases invoices a week overdue",
+      "Win more quotes: Jack spots the ones gone quiet and offers to chase",
       "Fewer no-shows: customers get a reminder the day before",
-      "More quotes won: Jack spots the ones gone quiet and offers to chase",
-      "More Google reviews: a review request after each job",
-      "All done for you, and you can switch any of them off",
+      "More Google reviews: a request after every job",
+      "No extra work: it all runs by itself, and each one switches off",
     ],
   },
 ];
@@ -355,8 +357,8 @@ export default function Home() {
                 className="lg:col-span-2"
                 icon="DOC"
                 plan="Pro"
-                title="Quotes"
-                body="From a message, voice note or photo, priced from your rates, with your logo. Customers accept with a tap."
+                title="Quotes written for you"
+                body="Say the job in a message or voice note. Jack writes a professional quote with your logo, prices it from your rates, and texts it to the customer when you're happy. They accept with a tap."
               >
                 <QuotePaper />
               </Feature>
@@ -365,8 +367,8 @@ export default function Home() {
                 className="lg:col-span-2"
                 icon="RECEIPT"
                 plan="Pro"
-                title="Invoices"
-                body="Tell Jack a job's done and he offers to invoice it, with your bank details and your own invoice numbers."
+                title="Invoices in one tap"
+                body="Tell Jack a job's done and he makes the invoice from the quote, with your bank details and your own numbers. No typing it all out again."
               >
                 <MiniChat label="A WhatsApp chat with Jack: finishing a job and making the invoice">
                   <Bubble from="you" time="11:32">Done J4</Bubble>
@@ -423,14 +425,14 @@ export default function Home() {
                 className="lg:col-span-2"
                 icon="STAR"
                 plan="Pro Plus"
-                title="More reviews"
-                body="Customers who tick the box when they accept get one polite text after the job, asking for a Google review."
+                title="Jack follows up for you"
+                body="Invoices a week overdue get a polite reminder, quotes gone quiet get chased, customers hear from you the day before, and happy ones are asked for a Google review. All by itself, and each one switches off."
               >
-                <TextThread initials="DP" name={missedCall.business} when="Wed 11 Nov 10:30" label="A text from the business asking a happy customer for a review">
+                <TextThread initials="DP" name={missedCall.business} when="Mon 23 Nov 09:30" label="A polite payment reminder from the business, and the customer paying">
                   <Sms from="business">
-                    Hi Mrs Jones, thanks for choosing {missedCall.business}. If you have a minute, a quick review would really help: <span className="text-[#027eb5] underline">g.page/r/…</span>
-                    {"\n"}Reply STOP to opt out.
+                    Hi Mrs Jones, a quick reminder from {missedCall.business} that invoice INV-0244 for £450.00 is now due. You can see it here: <span className="text-[#027eb5] underline">trade-office.onrender.com/invoices/…</span>
                   </Sms>
+                  <Sms from="caller">So sorry, slipped my mind! Just paid it now.</Sms>
                 </TextThread>
               </Feature>
             </div>
@@ -477,12 +479,14 @@ export default function Home() {
             <div className="mt-10 grid items-stretch gap-6 md:grid-cols-3">
               {plans.map((plan) => {
                 const main = plan.key === "pro";
+                // Pro Plus gets a warm tint, so it reads as the step up rather than a plain extra.
+                const plus = plan.key === "plus";
                 return (
                   <div
                     key={plan.key}
-                    className={`relative flex flex-col rounded-3xl p-8 ${main ? "order-first bg-ink text-white shadow-2xl shadow-slate-900/25 ring-2 ring-brand md:order-none" : "border border-slate-200 bg-white"}`}
+                    className={`relative flex flex-col rounded-3xl p-8 ${main ? "order-first bg-ink text-white shadow-2xl shadow-slate-900/25 ring-2 ring-brand md:order-none" : plus ? "border-2 border-orange-200 bg-gradient-to-b from-orange-50 to-white" : "border border-slate-200 bg-white"}`}
                   >
-                    <span className={`w-fit rounded-full px-3 py-1 text-xs font-semibold ${main ? "bg-brand text-white" : "bg-slate-100 text-slate-600"}`}>
+                    <span className={`w-fit rounded-full px-3 py-1 text-xs font-semibold ${main ? "bg-brand text-white" : plus ? "bg-orange-100 text-brand" : "bg-slate-100 text-slate-600"}`}>
                       {plan.tag}
                     </span>
                     <h3 className="mt-5 text-xl font-bold">{plan.name}</h3>
@@ -492,7 +496,18 @@ export default function Home() {
                     </p>
                     <ul className={`mt-8 flex-1 space-y-3 border-t pt-8 ${main ? "border-white/10" : "border-slate-200"}`}>
                       {plan.features.map((item) => (
-                        <li key={item} className="flex gap-2.5"><Tick className={main ? "text-brand-light" : "text-brand"} /> {item}</li>
+                        <li key={item} className="flex gap-2.5">
+                          <Tick className={main ? "text-brand-light" : "text-brand"} />
+                          <span>
+                            {item.includes(": ") ? (
+                              <>
+                                <strong className="font-semibold">{item.split(": ")[0]}:</strong> {item.split(": ").slice(1).join(": ")}
+                              </>
+                            ) : (
+                              item
+                            )}
+                          </span>
+                        </li>
                       ))}
                     </ul>
                     <a

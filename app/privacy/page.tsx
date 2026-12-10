@@ -34,8 +34,9 @@ const sections = [
       "To text you back about your enquiry, tell the tradesperson you called, and pass on your replies. Our lawful basis is legitimate interests: making sure enquiries aren't missed.",
       "To help the tradesperson run their business: logging and booking their jobs, writing their quotes and invoices, and keeping track of payments. We do this on the tradesperson's behalf.",
       "To provide our service to tradespeople, under our contract with them, and to reply to emails. Registering your Ask Jack number with Twilio is also something the law requires.",
+      "To improve Jack: when he can't understand a tradesperson's message, we keep it for 30 days so we can teach him to understand messages like it. We take out phone numbers and other long numbers first. Our lawful basis is legitimate interests: making the service work better for the tradespeople who use it.",
       "We use AI to turn a tradesperson's messages, photos and voice notes into draft quotes, jobs and bookings. The tradesperson checks every quote before it's sent, and the AI never sets a price: prices come from the tradesperson.",
-      "If a tradesperson sends you a quote through Ask Jack, we text you a link to it from their business number, and tell them if you accept it. If an invoice is overdue, they can ask us to text you a polite reminder.",
+      "If a tradesperson sends you a quote through Ask Jack, we text you a link to it from their business number, and tell them if you accept it. If an invoice isn't paid, they can ask us to text you a polite reminder, or have us send one automatically when it's a week overdue.",
       "If you haven't replied to a quote, the tradesperson can ask us to text you one friendly follow-up about it. If you're booked in, we text you a reminder the day before.",
       "If you tick the box when you accept a quote, we text you once after the job to ask for a review. We only do this if you tick the box, and you can reply STOP at any time.",
       "Otherwise we only text you about your own enquiry or job. We don't send marketing texts, and we never sell your information.",
@@ -56,7 +57,7 @@ const sections = [
   {
     heading: "How long we keep it",
     body: [
-      "We keep call and message records for up to 12 months, then delete them. Deleted records may remain in our providers' backups for up to 30 more days, and in our own encrypted backups for up to four weeks. If you reply STOP, we keep your number on a do-not-text list so that we can respect your choice.",
+      "We keep call and message records for up to 12 months, then delete them. Deleted records may remain in our providers' backups for up to 30 more days, and in our own encrypted backups for up to four weeks. If you reply STOP, we keep your number on a do-not-text list so that we can respect your choice. Messages to Jack that he couldn't understand are deleted after 30 days.",
       "We keep job, quote, invoice, booking and payment records, and the tradesperson's notes and job photos, while the tradesperson uses Ask Jack, because they're the tradesperson's business records. Deleting a job photo, a job or a customer deletes the photos with it. When a tradesperson leaves, we give them a copy and delete the records within 30 days.",
       "If you're a tradesperson using Ask Jack, we keep our signed agreement with you and our billing records for 6 years after you leave, because the law requires us to keep business and tax records, and in case of a dispute. They're kept privately and securely, then deleted.",
     ],
@@ -73,7 +74,7 @@ const sections = [
 
 export default function Privacy() {
   return (
-    <PageShell eyebrow="Legal" title="Privacy policy" intro={<p className="text-base">Last updated: 8 December 2026</p>}>
+    <PageShell eyebrow="Legal" title="Privacy policy" intro={<p className="text-base">Last updated: 9 December 2026</p>}>
       {sections.map((section) => (
         <section key={section.heading} className="mt-8">
           <h2 className="text-lg font-bold">{section.heading}</h2>

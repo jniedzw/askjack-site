@@ -21,7 +21,7 @@ const sections = [
     body: [
       "Starter, £29 a month: your own business phone number, a text back to callers you miss, an alert to you for each missed call, your customers' replies forwarded to you, and a family and friends list that never gets the text.",
       "Pro, £49 a month: everything in Starter, plus Jack, your admin assistant on WhatsApp: logging and booking jobs, quotes and invoices from your messages, saving enquiries you forward to him from your customers, who owes you, a weekly update and a monthly round-up, and your own web page with your jobs, customers and money. Jack can also text your customers their quotes, one friendly follow-up about a quote, and polite payment reminders when you ask.",
-      "Pro Plus, £69 a month: everything in Pro, plus the texts Jack sends by himself: a reminder to your customer the day before a booked job, a question to you about chasing quotes nobody has answered, and, only if they agree, one review request to your customer after a job. You can turn each of these off.",
+      "Pro Plus, £69 a month: everything in Pro, plus the texts Jack sends by himself: a reminder to your customer the day before a booked job, a question to you about chasing quotes nobody has answered, one payment reminder to your customer when an invoice you've sent is a week overdue (only if you turn this on), and, only if they agree, one review request to your customer after a job. You can turn each of these off.",
     ],
   },
   {
@@ -89,7 +89,7 @@ const sections = [
 
 export default function Terms() {
   return (
-    <PageShell eyebrow="Legal" title="Terms" intro={<p className="text-base">Last updated: 7 December 2026</p>}>
+    <PageShell eyebrow="Legal" title="Terms" intro={<p className="text-base">Last updated: 9 December 2026</p>}>
       {sections.map((section) => (
         <section key={section.heading} className="mt-8">
           <h2 className="text-lg font-bold">{section.heading}</h2>

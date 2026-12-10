@@ -56,7 +56,8 @@ const sections: { heading: string; intro?: string; rows: Row[]; plan?: string }[
     plan: "Pro",
     rows: [
       ["Who owes me", "Unpaid invoices, oldest first, with how overdue each one is."],
-      ["Send reminders", "Tap it under Who owes me, and Jack texts overdue customers a polite reminder."],
+      ["Send reminders", "Tap it under Who owes me, and Jack texts overdue customers a polite reminder. To chase one customer, even before it's due, send REMIND and their name, or just say \"Dan hasn't paid\"."],
+      ["Payment reminders (Pro Plus)", "Turn it on in Settings, and Jack texts one polite reminder when an invoice you've sent is a week overdue."],
       ["Mark as paid", "Tell Jack which invoice has been paid."],
       ["My quotes", "Your open quotes: drafts to check, ones ready to send, and ones waiting for an answer."],
       ["Reviews (Pro Plus)", "If a customer ticked the box when they accepted, Jack asks them for a review the day after the job."],

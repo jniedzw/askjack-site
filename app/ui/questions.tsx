@@ -27,7 +27,7 @@ const questions = [
   { question: "What do I need to sign up?", answer: "Your details, plus a public page for your business or a photo of your ID. UK phone rules need it to register your Ask Jack number, and we delete the ID once it's done." },
   { question: "Can I change plans?", answer: "Yes, any time. Switch between Starter, Pro and Pro Plus online where you manage your payments, or email us and we'll do it." },
   { question: "Is VAT added to the price?", answer: "No. The price you see is the price you pay." },
-  { question: "What's the difference between the plans?", answer: "Starter texts back missed calls. Pro adds jobs, quotes and invoices on WhatsApp. Pro Plus has Jack chase your customers for you: a reminder the day before each job, a nudge on quotes gone quiet, and a review request after the job." },
+  { question: "What's the difference between the plans?", answer: "Starter texts back missed calls. Pro adds jobs, quotes and invoices on WhatsApp. Pro Plus has Jack follow up by himself: a reminder about invoices a week overdue, a nudge on quotes gone quiet, a reminder the day before each job, and a review request after it." },
   { question: "How do I give Jack my prices?", answer: "Type them, paste a list, or send a photo of a price list or an old invoice." },
   { question: "How do customers accept a quote?", answer: "They get a link to view it and tap Accept, and Jack tells you straight away." },
   { question: "How do customers pay me?", answer: "Straight to your bank, using the details on your invoice. Jack never touches your money." },
