@@ -35,6 +35,8 @@ const sections: { heading: string; intro?: string; rows: Row[]; plan?: string }[
       ["Reminders (Pro Plus)", "The day before a booked job, Jack texts the customer when you're coming. Send REMINDERS OFF to stop them."],
       ["Job done", "Tell Jack a job's finished, and he'll offer to invoice it."],
       ["Undo", "Send UNDO and Jack puts back the last thing he did."],
+      ["Not sure what he meant?", "Ask \"why?\" and Jack explains his last reply, and what to send if he got it wrong."],
+      ["Two customers, same name", "Jack asks if it's the same person. If not, he keeps them apart, like Mrs Jones (Bootle). Customers only ever see their own name."],
     ],
   },
   {
