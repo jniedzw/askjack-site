@@ -518,7 +518,7 @@ export default function Home() {
                     </a>
                     <p className={`mt-3 text-center text-sm ${main ? "text-slate-300" : "text-muted"}`}>
                       {PAYMENTS_LIVE
-                        ? `Nothing to pay for 30 days, then £${plan.price} a month. Cancel any time.`
+                        ? `Your 30 free days start when Jack is set up and working, not when you pay. Then £${plan.price} a month. Cancel any time.`
                         : "We'll be in touch within one working day."}
                     </p>
                   </div>
