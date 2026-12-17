@@ -56,7 +56,7 @@ const plans = [
     price: 65,
     tag: "Jack chases for you",
     blurb: "Jack follows up by himself, so you get paid sooner and win more work. One extra job a month pays for it.",
-    stripe: "https://buy.stripe.com/aFa5kE0f610N50u9Es8ww02",
+    stripe: "https://buy.stripe.com/5kQ00ke5W38V64y6sg8ww05",
     email: "mailto:hello@askjack.uk?subject=Starting%20Ask%20Jack%20Pro%20Plus",
     features: [
       "Everything in Pro",
