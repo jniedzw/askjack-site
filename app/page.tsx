@@ -54,19 +54,20 @@ const plans = [
     key: "plus",
     name: "Pro Plus",
     price: 65,
-    tag: "Jack chases for you",
-    blurb: "Jack follows up by himself, so you get paid sooner and win more work. One extra job a month pays for it.",
+    tag: "Jack brings in more work",
+    blurb: "More work and money in, with less chasing.",
+    note: "Just £16 more than Pro. One extra job a month pays for it.",
     stripe: "https://buy.stripe.com/5kQ00ke5W38V64y6sg8ww05",
     email: "mailto:hello@askjack.uk?subject=Starting%20Ask%20Jack%20Pro%20Plus",
     features: [
       "Everything in Pro",
+      "Repeat work every year: Jack reminds customers when their gas check, boiler service or EICR is due",
       "Get paid sooner: Jack chases invoices a week overdue",
       "Win more quotes: Jack spots the ones gone quiet and offers to chase",
+      "Tax time sorted: snap a receipt and Jack keeps your expenses, ready for your accountant",
       "Fewer no-shows: customers get a reminder the day before",
       "More Google reviews: a request after every job",
-      "Repeat work: customers reminded when their gas check or service is due",
-      "Receipts sorted: snap a photo, Jack keeps your expenses for tax",
-      "No extra work: it all runs by itself, and each one switches off",
+      "No extra work: it all runs by itself, and you can switch any of it off",
     ],
   },
 ];
@@ -329,8 +330,39 @@ export default function Home() {
             <p className="mt-8 text-sm font-medium text-muted md:hidden">Swipe to see them all &rarr;</p>
             {/* On phones the cards swipe sideways in their own row, so the page stays short. The page itself never scrolls sideways. */}
             <div className="-mx-5 mt-4 flex items-start snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:mt-10 md:grid md:items-stretch md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-6">
+              {/* My page: a real screenshot, with made-up customers and Ofcom drama numbers. */}
+              <article className={`${swipeCard} grid overflow-hidden rounded-3xl bg-ink text-white shadow-sm md:col-span-2 md:grid-cols-2 lg:col-span-4`}>
+                <div className="p-6 sm:p-8">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-brand-light">
+                      <Icon name="MONITOR" />
+                    </span>
+                    <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold text-slate-200">Pro</span>
+                  </div>
+                  <h3 className="mt-5 text-xl font-bold tracking-tight">Your own page</h3>
+                  <p className="mt-2 leading-7 text-slate-300">
+                    Today&apos;s jobs, missed calls, customers and money, on any phone or computer. Add it to your home screen and it opens like an app.
+                  </p>
+                  <ul className="mt-5 space-y-2 text-sm text-slate-200">
+                    {["Call back missed calls in one tap", "Directions to today's jobs", "Download all your data any time"].map((item) => (
+                      <li key={item} className="flex gap-2"><Tick className="text-brand-light" /> {item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="flex items-center justify-center px-6 pb-8 pt-2 sm:px-8 lg:py-8">
+                  <Image
+                    src="/my-page-today.jpg"
+                    alt="Ask Jack's own page on a phone: an overdue invoice, a missed call with a Call back button, and today's jobs with Call, Directions and Done"
+                    width={780}
+                    height={1250}
+                    sizes="(min-width: 1024px) 18rem, 80vw"
+                    className="w-full max-w-[15rem] rounded-3xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
+                  />
+                </div>
+              </article>
+
               <Feature
-                className="lg:col-span-3"
+                className="lg:col-span-2"
                 icon="PHONE"
                 plan="Every plan"
                 title="Missed calls, texted back"
@@ -340,19 +372,6 @@ export default function Home() {
                   <Sms from="business">{missedCall.textBack}</Sms>
                   <Sms from="caller">{missedCall.reply}</Sms>
                 </TextThread>
-              </Feature>
-
-              <Feature
-                className="lg:col-span-3"
-                icon="CALENDAR"
-                plan="Pro"
-                title="Jobs and your diary"
-                body="Log and book jobs with a message or a voice note. On Pro Plus, customers get a reminder the day before."
-              >
-                <MiniChat label="A WhatsApp chat with Jack: booking a job">
-                  <Bubble from="you" time="07:15">Book Mrs Jones, boiler service, Tuesday 9am</Bubble>
-                  <Bubble from="jack" time="07:15">Booked: Mrs Jones, boiler service, Tue 10 Nov, 9am.</Bubble>
-                </MiniChat>
               </Feature>
 
               <Feature
@@ -392,39 +411,21 @@ export default function Home() {
                 </MiniChat>
               </Feature>
 
-              {/* My page: a real screenshot, with made-up customers and Ofcom drama numbers. */}
-              <article className={`${swipeCard} grid overflow-hidden rounded-3xl bg-ink text-white shadow-sm md:col-span-2 md:grid-cols-2 lg:col-span-4`}>
-                <div className="p-6 sm:p-8">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-brand-light">
-                      <Icon name="MONITOR" />
-                    </span>
-                    <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold text-slate-200">Pro</span>
-                  </div>
-                  <h3 className="mt-5 text-xl font-bold tracking-tight">Your own page</h3>
-                  <p className="mt-2 leading-7 text-slate-300">
-                    Today&apos;s jobs, missed calls, customers and money, on any phone or computer. Add it to your home screen and it opens like an app.
-                  </p>
-                  <ul className="mt-5 space-y-2 text-sm text-slate-200">
-                    {["Call back missed calls in one tap", "Directions to today's jobs", "Download all your data any time"].map((item) => (
-                      <li key={item} className="flex gap-2"><Tick className="text-brand-light" /> {item}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="flex items-center justify-center px-6 pb-8 pt-2 sm:px-8 lg:py-8">
-                  <Image
-                    src="/my-page-today.jpg"
-                    alt="Ask Jack's own page on a phone: an overdue invoice, a missed call with a Call back button, and today's jobs with Call, Directions and Done"
-                    width={780}
-                    height={1250}
-                    sizes="(min-width: 1024px) 18rem, 80vw"
-                    className="w-full max-w-[15rem] rounded-3xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
-                  />
-                </div>
-              </article>
+              <Feature
+                className="lg:col-span-3"
+                icon="CALENDAR"
+                plan="Pro"
+                title="Jobs and your diary"
+                body="Log and book jobs with a message or a voice note. On Pro Plus, customers get a reminder the day before."
+              >
+                <MiniChat label="A WhatsApp chat with Jack: booking a job">
+                  <Bubble from="you" time="07:15">Book Mrs Jones, boiler service, Tuesday 9am</Bubble>
+                  <Bubble from="jack" time="07:15">Booked: Mrs Jones, boiler service, Tue 10 Nov, 9am.</Bubble>
+                </MiniChat>
+              </Feature>
 
               <Feature
-                className="lg:col-span-2"
+                className="lg:col-span-3"
                 icon="STAR"
                 plan="Pro Plus"
                 title="Jack follows up for you"
@@ -436,6 +437,33 @@ export default function Home() {
                   </Sms>
                   <Sms from="caller">So sorry, slipped my mind! Just paid it now.</Sms>
                 </TextThread>
+              </Feature>
+
+              <Feature
+                className="lg:col-span-3"
+                icon="BADGE"
+                plan="Pro Plus"
+                title="Repeat work, every year"
+                body="Gas safety checks, boiler services and EICRs come round every year. A month before each one is due, Jack asks if you want the customer reminded, and texts them when you say yes. Only customers who've agreed, and only once."
+              >
+                <TextThread initials="DP" name={missedCall.business} when="Mon 7 Dec 10:00" label="A yearly reminder from the business about a gas safety check, and the customer booking it in">
+                  <Sms from="business">{`Hi Mrs Jones, it's ${missedCall.business}. Your gas safety check is due on 12 January 2027. Reply to this text if you'd like to book it in.\nReply STOP to opt out.`}</Sms>
+                  <Sms from="caller">Yes please! Any morning next week is fine.</Sms>
+                </TextThread>
+              </Feature>
+
+              <Feature
+                className="lg:col-span-3"
+                icon="RECEIPT"
+                plan="Pro Plus"
+                title="Receipts sorted for tax"
+                body="Snap a receipt and Jack reads the shop, total and VAT. Send TAX for each quarter's money in and out, ready for your accountant. No shoebox of receipts in the van."
+              >
+                <MiniChat label="A WhatsApp chat with Jack: saving a receipt from a photo">
+                  <Bubble from="you" time="16:48">📷 Photo · RECEIPT</Bubble>
+                  <Bubble from="jack" time="16:48">{"I read this receipt:\nShop: Screwfix\nTotal: £42.50\nVAT: £7.08\nFor: Materials\n\nReply YES to save it."}</Bubble>
+                  <Bubble from="you" time="16:49">YES</Bubble>
+                </MiniChat>
               </Feature>
             </div>
           </div>
@@ -496,6 +524,7 @@ export default function Home() {
                     <p className="mt-6 text-5xl font-extrabold tracking-tight">
                       &pound;{plan.price}<span className={`text-lg font-medium ${main ? "text-slate-300" : "text-muted"}`}> a month</span>
                     </p>
+                    {"note" in plan && <p className="mt-2 text-sm font-semibold text-brand">{plan.note}</p>}
                     <ul className={`mt-8 flex-1 space-y-3 border-t pt-8 ${main ? "border-white/10" : "border-slate-200"}`}>
                       {plan.features.map((item) => (
                         <li key={item} className="flex gap-2.5">
