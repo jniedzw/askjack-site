@@ -21,7 +21,7 @@ const sections = [
     body: [
       "Starter, £29 a month: your own business phone number, a text back to callers you miss, an alert to you for each missed call, your customers' replies forwarded to you, and a family and friends list that never gets the text.",
       "Pro, £49 a month: everything in Starter, plus Jack, your admin assistant on WhatsApp: logging and booking jobs, quotes and invoices from your messages, saving enquiries you forward to him from your customers, who owes you, a weekly update and a monthly round-up, and your own web page with your jobs, customers and money. Jack can also text your customers their quotes, one friendly follow-up about a quote, and polite payment reminders when you ask.",
-      "Pro Plus, £69 a month: everything in Pro, plus the texts Jack sends by himself: a reminder to your customer the day before a booked job, a question to you about chasing quotes nobody has answered, one payment reminder to your customer when an invoice you've sent is a week overdue (only if you turn this on), and, only if they agree, one review request to your customer after a job. You can turn each of these off.",
+      "Pro Plus, £65 a month: everything in Pro, plus the texts Jack sends by himself: a reminder to your customer the day before a booked job, a question to you about chasing quotes nobody has answered, one payment reminder to your customer when an invoice you've sent is a week overdue (only if you turn this on), and, only if they agree, one review request to your customer after a job. You can turn each of these off. Also yearly reminders: when a gas safety check, service or other yearly job you've marked is nearly due, Jack asks you, and only if you say yes and your customer has agreed, texts them one reminder. And receipts: Jack reads photos of your receipts, keeps your expenses, and adds up your money in and out for each tax quarter, for you and your accountant. Jack doesn't send anything to HMRC.",
     ],
   },
   {
@@ -45,7 +45,7 @@ const sections = [
   {
     heading: "5. Stopping",
     body: [
-      "You can stop at any time, for any reason, by telling us or by cancelling through the link in Stripe's emails. The service runs to the end of the month you've paid for, and there are no refunds for part months. Before it ends, we'll send you all your data as a spreadsheet, with any job photos, and tell you how to cancel the call forwarding. Cancelling it also turns off your network voicemail, which your network can turn back on.",
+      "You can stop at any time, for any reason, by telling us or by cancelling through the link in Stripe's emails. The service runs to the end of the month you've paid for, and there are no refunds for part months. Before it ends, we'll send you all your data as a spreadsheet, with any job and receipt photos, and tell you how to cancel the call forwarding. Cancelling it also turns off your network voicemail, which your network can turn back on.",
       "We can end the service with 30 days' notice, or straight away if Ask Jack is used to break the law.",
     ],
   },
@@ -66,9 +66,9 @@ const sections = [
   {
     heading: "8. Liability",
     body: [
-      "You check before it goes. You're responsible for checking every quote, invoice, booking, reminder and price before you send or rely on it, and for keeping your own records of your jobs, customers and money.",
+      "You check before it goes. You're responsible for checking every quote, invoice, booking, reminder, price and expense before you send or rely on it, and for keeping your own records of your jobs, customers and money, for as long as HMRC asks. Your tax returns are your responsibility.",
       "No guarantee it's always working. Ask Jack depends on phone networks, Twilio, WhatsApp, AI services and hosting that we don't control. Calls, texts and messages can fail, be late or go missing, and Jack can misread a message.",
-      "Losses we're not responsible for. We're not liable for lost profit, income, jobs, customers, contracts or goodwill, for cancelled, missed, moved or double-booked jobs, for wrong quotes, invoices or reminders, or for any indirect or knock-on loss, however it's caused.",
+      "Losses we're not responsible for. We're not liable for lost profit, income, jobs, customers, contracts or goodwill, for cancelled, missed, moved or double-booked jobs, for wrong quotes, invoices, reminders, expenses or tax figures, or for any indirect or knock-on loss, however it's caused.",
       "At most, a refund. If something goes wrong, the most we'll do is refund what you paid for the month it happened in. That's our total liability to you for anything to do with Ask Jack, however long you've been with us: it never covers earlier months. During the free month, you haven't paid anything, so there's nothing to refund.",
       "What can't be limited. Nothing here limits liability for death or personal injury caused by negligence, for fraud, or for anything else the law doesn't allow to be limited.",
       "Events outside our control. We're not responsible for problems caused by things we can't reasonably control, such as an outage at Twilio, WhatsApp, an AI service or our host, a phone network failure, a power cut or a cyber attack.",
@@ -89,7 +89,7 @@ const sections = [
 
 export default function Terms() {
   return (
-    <PageShell eyebrow="Legal" title="Terms" intro={<p className="text-base">Last updated: 9 December 2026</p>}>
+    <PageShell eyebrow="Legal" title="Terms" intro={<p className="text-base">Last updated: 16 December 2026</p>}>
       {sections.map((section) => (
         <section key={section.heading} className="mt-8">
           <h2 className="text-lg font-bold">{section.heading}</h2>
