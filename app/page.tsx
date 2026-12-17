@@ -42,8 +42,8 @@ const plans = [
     email: "mailto:hello@askjack.uk?subject=Starting%20Ask%20Jack%20Pro",
     features: [
       "Everything in Starter",
-      "Quotes written for you: say the job, Jack makes the PDF",
-      "Invoices in one tap: straight from the quote",
+      "Quotes written for you: tell Jack the job and he writes the quote from your prices",
+      "Invoices in one tap: Jack turns the quote into an invoice",
       "Get paid: see who owes you and remind them in one tap",
       "Your own page: today's jobs, customers and money on any phone",
       "Jobs and bookings: log and book jobs by message or voice note",
@@ -56,7 +56,6 @@ const plans = [
     price: 65,
     tag: "Jack brings in more work",
     blurb: "More work and money in, with less chasing.",
-    note: "Just £16 more than Pro. One extra job a month pays for it.",
     stripe: "https://buy.stripe.com/5kQ00ke5W38V64y6sg8ww05",
     email: "mailto:hello@askjack.uk?subject=Starting%20Ask%20Jack%20Pro%20Plus",
     features: [
@@ -65,7 +64,7 @@ const plans = [
       "Win more quotes: Jack spots the ones gone quiet and offers to chase",
       "Repeat work every year: Jack reminds customers when their gas check, boiler service or EICR is due",
       "Tax time sorted: snap a receipt and Jack keeps your expenses, ready for your accountant",
-      "More Google reviews: a request after every job",
+      "More Google reviews: Jack asks customers for one after the job, if they agreed",
       "Fewer no-shows: customers get a reminder the day before",
       "No extra work: it all runs by itself, and you can switch any of it off",
     ],
@@ -379,7 +378,7 @@ export default function Home() {
                 icon="DOC"
                 plan="Pro"
                 title="Quotes written for you"
-                body="Say the job in a message or voice note. Jack writes a professional quote with your logo, prices it from your rates, and texts it to the customer when you're happy, or you forward the PDF yourself. They accept with a tap."
+                body="Tell Jack the job in a message or voice note. Jack writes a professional quote with your logo, prices it from your rates, and texts it to the customer when you're happy, or you forward the PDF yourself. They accept with a tap."
               >
                 <QuotePaper />
               </Feature>
@@ -389,7 +388,7 @@ export default function Home() {
                 icon="RECEIPT"
                 plan="Pro"
                 title="Invoices in one tap"
-                body="Tell Jack a job's done and he makes the invoice from the quote, with your bank details and your own numbers. No typing it all out again."
+                body="Tell Jack a job's done and he makes the invoice from the quote, with your bank details and your own invoice numbers. No typing it all out again."
               >
                 <MiniChat label="A WhatsApp chat with Jack: finishing a job and making the invoice">
                   <Bubble from="you" time="11:32">Done J4</Bubble>
@@ -429,7 +428,7 @@ export default function Home() {
                 icon="STAR"
                 plan="Pro Plus"
                 title="Jack follows up for you"
-                body="Invoices a week overdue get a polite reminder, quotes gone quiet get chased, customers hear from you the day before, and happy ones are asked for a Google review. All by itself, and each one switches off."
+                body="Invoices a week overdue get a polite reminder, quotes gone quiet get chased, customers get a reminder the day before their job, and those who agreed are asked for a Google review. It all happens by itself, and you can switch each one off."
               >
                 <TextThread initials="DP" name={missedCall.business} when="Mon 23 Nov 09:30" label="A polite payment reminder from the business, and the customer paying">
                   <Sms from="business">
@@ -457,7 +456,7 @@ export default function Home() {
                 icon="RECEIPT"
                 plan="Pro Plus"
                 title="Receipts sorted for tax"
-                body="Snap a receipt and Jack reads the shop, total and VAT. Send TAX for each quarter's money in and out, ready for your accountant. No shoebox of receipts in the van."
+                body="Snap a receipt and Jack reads the shop, total and VAT. Send TAX to see each quarter's money in and out, ready for your accountant. No shoebox of receipts in the van."
               >
                 <MiniChat label="A WhatsApp chat with Jack: saving a receipt from a photo">
                   <Bubble from="you" time="16:48">📷 Photo · RECEIPT</Bubble>
@@ -524,7 +523,6 @@ export default function Home() {
                     <p className="mt-6 text-5xl font-extrabold tracking-tight">
                       &pound;{plan.price}<span className={`text-lg font-medium ${main ? "text-slate-300" : "text-muted"}`}> a month</span>
                     </p>
-                    {"note" in plan && <p className="mt-2 text-sm font-semibold text-brand">{plan.note}</p>}
                     <ul className={`mt-8 flex-1 space-y-3 border-t pt-8 ${main ? "border-white/10" : "border-slate-200"}`}>
                       {plan.features.map((item) => (
                         <li key={item} className="flex gap-2.5">
