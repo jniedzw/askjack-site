@@ -56,7 +56,6 @@ const plans = [
     price: 65,
     tag: "Jack brings in more work",
     blurb: "More work and money in, with less chasing.",
-    note: "Just £16 more than Pro. One extra job a month pays for it.",
     stripe: "https://buy.stripe.com/5kQ00ke5W38V64y6sg8ww05",
     email: "mailto:hello@askjack.uk?subject=Starting%20Ask%20Jack%20Pro%20Plus",
     features: [
@@ -524,7 +523,6 @@ export default function Home() {
                     <p className="mt-6 text-5xl font-extrabold tracking-tight">
                       &pound;{plan.price}<span className={`text-lg font-medium ${main ? "text-slate-300" : "text-muted"}`}> a month</span>
                     </p>
-                    {"note" in plan && <p className="mt-2 text-sm font-semibold text-brand">{plan.note}</p>}
                     <ul className={`mt-8 flex-1 space-y-3 border-t pt-8 ${main ? "border-white/10" : "border-slate-200"}`}>
                       {plan.features.map((item) => (
                         <li key={item} className="flex gap-2.5">
