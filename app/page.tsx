@@ -53,7 +53,7 @@ const plans = [
   {
     key: "plus",
     name: "Pro Plus",
-    price: 69,
+    price: 65,
     tag: "Jack chases for you",
     blurb: "Jack follows up by himself, so you get paid sooner and win more work. One extra job a month pays for it.",
     stripe: "https://buy.stripe.com/aFa5kE0f610N50u9Es8ww02",
@@ -64,6 +64,8 @@ const plans = [
       "Win more quotes: Jack spots the ones gone quiet and offers to chase",
       "Fewer no-shows: customers get a reminder the day before",
       "More Google reviews: a request after every job",
+      "Repeat work: customers reminded when their gas check or service is due",
+      "Receipts sorted: snap a photo, Jack keeps your expenses for tax",
       "No extra work: it all runs by itself, and each one switches off",
     ],
   },

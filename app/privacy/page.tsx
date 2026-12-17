@@ -20,7 +20,7 @@ const sections = [
     body: [
       "If you call or text a tradesperson who uses Ask Jack: your phone number, the time of your call, whether we texted you back, and any text messages you send.",
       "If a tradesperson uses Ask Jack for your job: your name, address and phone number, details of the work, the quotes, invoices, bookings and payments for it, and any notes the tradesperson keeps to help with the job, such as how to get in or where to park. If the tradesperson adds photos to your job, like before and after shots of the work, we keep those too. We make them smaller and remove hidden details from them, such as where they were taken.",
-      "If you are a tradesperson using Ask Jack: your name, business name, business address, mobile number, bank details for your invoices, your prices, and the messages you send to Jack.",
+      "If you are a tradesperson using Ask Jack: your name, business name, business address, mobile number, bank details for your invoices, your prices, the messages you send to Jack, and any receipts and expenses you save with him.",
       "If you fill in our setup form before you start: the details above, plus your email address, your mobile network and type of phone, and any family and friends numbers you want left out of missed-call texts. We delete the form once your details are set up.",
       "To get you your Ask Jack number: your address, and either a link to a public page for your business or a photo of your driving licence or passport. UK phone rules (Ofcom's) say every number must be registered to the business that uses it, so we pass these to Twilio for that and nothing else. We delete our copy of your ID as soon as your number is set up, and within 30 days at most.",
       "If you log in to your Ask Jack page: one cookie that keeps you logged in. We don't use advertising or tracking cookies.",
@@ -39,6 +39,7 @@ const sections = [
       "If a tradesperson sends you a quote through Ask Jack, we text you a link to it from their business number, and tell them if you accept it. If an invoice isn't paid, they can ask us to text you a polite reminder, or have us send one automatically when it's a week overdue.",
       "If you haven't replied to a quote, the tradesperson can ask us to text you one friendly follow-up about it. If you're booked in, we text you a reminder the day before.",
       "If you tick the box when you accept a quote, we text you once after the job to ask for a review. We only do this if you tick the box, and you can reply STOP at any time.",
+      "If you agree to yearly reminders, by ticking the box when you accept a quote or by telling the tradesperson, we text you once when your next gas safety check, service or other yearly job is nearly due, and only if the tradesperson says yes. You can reply STOP at any time.",
       "Otherwise we only text you about your own enquiry or job. We don't send marketing texts, and we never sell your information.",
     ],
   },
@@ -58,7 +59,7 @@ const sections = [
     heading: "How long we keep it",
     body: [
       "We keep call and message records for up to 12 months, then delete them. Deleted records may remain in our providers' backups for up to 30 more days, and in our own encrypted backups for up to four weeks. If you reply STOP, we keep your number on a do-not-text list so that we can respect your choice. Messages to Jack that he couldn't understand are deleted after 30 days.",
-      "We keep job, quote, invoice, booking and payment records, and the tradesperson's notes and job photos, while the tradesperson uses Ask Jack, because they're the tradesperson's business records. Deleting a job photo, a job or a customer deletes the photos with it. When a tradesperson leaves, we give them a copy and delete the records within 30 days.",
+      "We keep job, quote, invoice, booking, payment and expense records, and the tradesperson's notes, job photos and receipt photos, while the tradesperson uses Ask Jack, because they're the tradesperson's business records. Deleting a job photo, a job or a customer deletes the photos with it. When a tradesperson leaves, we give them a copy and delete the records within 30 days.",
       "If you're a tradesperson using Ask Jack, we keep our signed agreement with you and our billing records for 6 years after you leave, because the law requires us to keep business and tax records, and in case of a dispute. They're kept privately and securely, then deleted.",
     ],
   },
@@ -74,7 +75,7 @@ const sections = [
 
 export default function Privacy() {
   return (
-    <PageShell eyebrow="Legal" title="Privacy policy" intro={<p className="text-base">Last updated: 9 December 2026</p>}>
+    <PageShell eyebrow="Legal" title="Privacy policy" intro={<p className="text-base">Last updated: 16 December 2026</p>}>
       {sections.map((section) => (
         <section key={section.heading} className="mt-8">
           <h2 className="text-lg font-bold">{section.heading}</h2>
