@@ -54,19 +54,20 @@ const plans = [
     key: "plus",
     name: "Pro Plus",
     price: 65,
-    tag: "Jack chases for you",
-    blurb: "Jack follows up by himself, so you get paid sooner and win more work. One extra job a month pays for it.",
+    tag: "Jack brings in more work",
+    blurb: "More work and money in, with less chasing.",
+    note: "Just £16 more than Pro. One extra job a month pays for it.",
     stripe: "https://buy.stripe.com/5kQ00ke5W38V64y6sg8ww05",
     email: "mailto:hello@askjack.uk?subject=Starting%20Ask%20Jack%20Pro%20Plus",
     features: [
       "Everything in Pro",
+      "Repeat work every year: Jack reminds customers when their gas check, boiler service or EICR is due",
       "Get paid sooner: Jack chases invoices a week overdue",
       "Win more quotes: Jack spots the ones gone quiet and offers to chase",
+      "Tax time sorted: snap a receipt and Jack keeps your expenses, ready for your accountant",
       "Fewer no-shows: customers get a reminder the day before",
       "More Google reviews: a request after every job",
-      "Repeat work: customers reminded when their gas check or service is due",
-      "Receipts sorted: snap a photo, Jack keeps your expenses for tax",
-      "No extra work: it all runs by itself, and each one switches off",
+      "No extra work: it all runs by itself, and you can switch any of it off",
     ],
   },
 ];
@@ -437,6 +438,33 @@ export default function Home() {
                   <Sms from="caller">So sorry, slipped my mind! Just paid it now.</Sms>
                 </TextThread>
               </Feature>
+
+              <Feature
+                className="lg:col-span-3"
+                icon="BADGE"
+                plan="Pro Plus"
+                title="Repeat work, every year"
+                body="Gas safety checks, boiler services and EICRs come round every year. A month before each one is due, Jack asks if you want the customer reminded, and texts them when you say yes. Only customers who've agreed, and only once."
+              >
+                <TextThread initials="DP" name={missedCall.business} when="Mon 7 Dec 10:00" label="A yearly reminder from the business about a gas safety check, and the customer booking it in">
+                  <Sms from="business">{`Hi Mrs Jones, it's ${missedCall.business}. Your gas safety check is due on 12 January 2027. Reply to this text if you'd like to book it in.\nReply STOP to opt out.`}</Sms>
+                  <Sms from="caller">Yes please! Any morning next week is fine.</Sms>
+                </TextThread>
+              </Feature>
+
+              <Feature
+                className="lg:col-span-3"
+                icon="RECEIPT"
+                plan="Pro Plus"
+                title="Receipts sorted for tax"
+                body="Snap a receipt and Jack reads the shop, total and VAT. Send TAX for each quarter's money in and out, ready for your accountant. No shoebox of receipts in the van."
+              >
+                <MiniChat label="A WhatsApp chat with Jack: saving a receipt from a photo">
+                  <Bubble from="you" time="16:48">📷 Photo · RECEIPT</Bubble>
+                  <Bubble from="jack" time="16:48">{"I read this receipt:\nShop: Screwfix\nTotal: £42.50\nVAT: £7.08\nFor: Materials\n\nReply YES to save it."}</Bubble>
+                  <Bubble from="you" time="16:49">YES</Bubble>
+                </MiniChat>
+              </Feature>
             </div>
           </div>
         </section>
@@ -496,6 +524,7 @@ export default function Home() {
                     <p className="mt-6 text-5xl font-extrabold tracking-tight">
                       &pound;{plan.price}<span className={`text-lg font-medium ${main ? "text-slate-300" : "text-muted"}`}> a month</span>
                     </p>
+                    {"note" in plan && <p className="mt-2 text-sm font-semibold text-brand">{plan.note}</p>}
                     <ul className={`mt-8 flex-1 space-y-3 border-t pt-8 ${main ? "border-white/10" : "border-slate-200"}`}>
                       {plan.features.map((item) => (
                         <li key={item} className="flex gap-2.5">
