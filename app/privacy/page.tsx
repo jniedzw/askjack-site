@@ -22,7 +22,6 @@ const sections = [
       "If a tradesperson uses Ask Jack for your job: your name, address and phone number, details of the work, the quotes, invoices, bookings and payments for it, and any notes the tradesperson keeps to help with the job, such as how to get in or where to park. If the tradesperson adds photos to your job, like before and after shots of the work, we keep those too. We make them smaller and remove hidden details from them, such as where they were taken.",
       "If you are a tradesperson using Ask Jack: your name, business name, business address, mobile number, bank details for your invoices, your prices, the messages you send to Jack, and any receipts and expenses you save with him.",
       "If you fill in our setup form before you start: the details above, plus your email address, your mobile network and type of phone, and any family and friends numbers you want left out of missed-call texts. We delete the form once your details are set up.",
-      "To get you your Ask Jack number: your address, and either a link to a public page for your business or a photo of your driving licence or passport. UK phone rules (Ofcom's) say every number must be registered to the business that uses it, so we pass these to Twilio for that and nothing else. We delete our copy of your ID as soon as your number is set up, and within 30 days at most.",
       "If you log in to your Ask Jack page: one cookie that keeps you logged in. We don't use advertising or tracking cookies.",
       "If you visit askjack.uk: we count visits with Cloudflare Web Analytics, which shows us totals like pages viewed, country and device type. It uses no cookies and doesn't identify you.",
       "If you email us: your email address and what you send us.",
@@ -33,7 +32,7 @@ const sections = [
     body: [
       "To text you back about your enquiry, tell the tradesperson you called, and pass on your replies. Our lawful basis is legitimate interests: making sure enquiries aren't missed.",
       "To help the tradesperson run their business: logging and booking their jobs, writing their quotes and invoices, and keeping track of payments. We do this on the tradesperson's behalf.",
-      "To provide our service to tradespeople, under our contract with them, and to reply to emails. Registering your Ask Jack number with Twilio is also something the law requires.",
+      "To provide our service to tradespeople, under our contract with them, and to reply to emails.",
       "To improve Jack: when he can't understand a tradesperson's message, we keep it for 30 days so we can teach him to understand messages like it. We take out phone numbers and other long numbers first. Our lawful basis is legitimate interests: making the service work better for the tradespeople who use it.",
       "We use AI to turn a tradesperson's messages, photos and voice notes into draft quotes, jobs and bookings. The tradesperson checks every quote before it's sent, and the AI never sets a price: prices come from the tradesperson.",
       "If a tradesperson sends you a quote through Ask Jack, we text you a link to it from their business number, and tell them if you accept it. If an invoice isn't paid, they can ask us to text you a polite reminder, or have us send one automatically when it's a week overdue.",
@@ -75,7 +74,7 @@ const sections = [
 
 export default function Privacy() {
   return (
-    <PageShell eyebrow="Legal" title="Privacy policy" intro={<p className="text-base">Last updated: 16 December 2026</p>}>
+    <PageShell eyebrow="Legal" title="Privacy policy" intro={<p className="text-base">Last updated: 21 December 2026</p>}>
       {sections.map((section) => (
         <section key={section.heading} className="mt-8">
           <h2 className="text-lg font-bold">{section.heading}</h2>
