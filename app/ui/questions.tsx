@@ -15,6 +15,7 @@ const questions = [
   { question: "What about my data?", answer: "It's yours. Download it all any time, and it's never sold." },
   { question: "Can I send quotes and invoices myself?", answer: "Yes. Every quote and invoice comes to you as a PDF, so you can forward it on WhatsApp or by email, or let Jack text it to the customer for you. You can also save it from your own page." },
   { question: "Customers message me on my own WhatsApp. Can Jack help?", answer: "Yes, on Pro. Forward their messages, photos and contact card to Jack and he turns them into a new job, so nothing gets lost in your chats." },
+  { question: "Can customers book themselves in?", answer: "They can ask, on Pro. Your job request page lets them send you the job, photos and the days that suit. You decide what gets booked, so nobody fills your diary for you." },
   { question: "Is it a real person texting my customers?", answer: "No. It's an automatic text in your business name, in wording you agree." },
   { question: "Do my customers see Ask Jack?", answer: "Texts come from your business, and quotes carry your name, logo and colours." },
   { question: "Can I send a voice note or a photo?", answer: "Yes. Jack turns voice notes into text and reads photos of notes, price lists and old invoices." },

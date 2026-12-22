@@ -43,8 +43,9 @@ const plans = [
     features: [
       "Everything in Starter",
       "Quotes written for you: tell Jack the job and he writes the quote from your prices",
+      "A job request page: customers send you the job, photos and when suits them",
       "Invoices in one tap: Jack turns the quote into an invoice",
-      "Get paid: see who owes you and remind them in one tap",
+      "Get paid: ask for a deposit, see who owes you and remind them in one tap",
       "Your own page: today's jobs, customers and money on any phone",
       "Jobs and bookings: log and book jobs by message or voice note",
       "No lost enquiries: forward a customer's WhatsApp and Jack saves it as a job",
@@ -402,7 +403,7 @@ export default function Home() {
                 icon="POUND"
                 plan="Pro"
                 title="Get paid"
-                body="See who owes you at a glance, and send polite reminders in one tap. Customers pay straight to your bank."
+                body="Ask for a deposit on a quote, see who owes you at a glance, and send polite reminders in one tap. Customers pay straight to your bank."
               >
                 <MiniChat label="A WhatsApp chat with Jack: who owes you">
                   <Bubble from="jack" time="19:05">{"Who owes you:\nINV-0002: Mrs Patel, £1,497.50, 6 days overdue\nINV-0003: Mr Smith, £85.00\nTotal: £1,582.50"}</Bubble>
