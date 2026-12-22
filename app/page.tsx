@@ -433,7 +433,7 @@ export default function Home() {
               >
                 <TextThread initials="DP" name={missedCall.business} when="Mon 23 Nov 09:30" label="A polite payment reminder from the business, and the customer paying">
                   <Sms from="business">
-                    Hi Mrs Jones, a quick reminder from {missedCall.business} that invoice INV-0244 for £450.00 is now due. You can see it here: <span className="text-[#027eb5] underline">trade-office.onrender.com/invoices/…</span>
+                    Hi Mrs Jones, a quick reminder from {missedCall.business} that invoice INV-0244 for £450.00 is now due. You can see it here: <span className="text-[#027eb5] underline">app.askjack.uk/invoices/…</span>
                   </Sms>
                   <Sms from="caller">So sorry, slipped my mind! Just paid it now.</Sms>
                 </TextThread>
