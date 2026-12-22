@@ -28,9 +28,11 @@ const sections: { heading: string; intro?: string; rows: Row[]; plan?: string }[
     rows: [
       ["Log a job", "Who it's for, where, their number and the work, however you like to write it."],
       ["Customer enquiries", "A customer messaged your own WhatsApp? Forward their messages, photos and contact card to Jack. He saves it all as a new job and asks for anything missing."],
+      ["Job requests", "Send REQUESTS ON for your own page where customers tell you about a job, add photos and say when suits them. Put the link on your website, Google profile or Facebook. Each request comes straight to you, and nothing is booked until you say. Send REQUESTS to see what's waiting, or REQUESTS OFF to take the page down."],
       ["Book a job", "The job and when, like \"Mrs Jones, boiler service, Tuesday 9am\". When a customer accepts a quote, tap Book it in and Jack just asks when."],
       ["What's on", "Your jobs for the next 7 days. You also get a week ahead every Sunday evening."],
       ["Your month", "On the 1st, Jack sends a round-up of last month: missed calls caught, quotes and money. Send MONTH any time for this month so far."],
+      ["Repeat visits", "Book them in one go, like \"Mrs Jones, wasp nest, tomorrow 9am and again in 2 weeks\"."],
       ["Move or cancel", "MOVE J4 Thursday 2pm, or CANCEL J4. You can use the customer's name instead of J4."],
       ["Reminders (Pro Plus)", "The day before a booked job, Jack texts the customer when you're coming. Send REMINDERS OFF to stop them."],
       ["Yearly checks (Pro Plus)", "Gas safety checks, boiler services and EICRs come round every year. When you mark one done, Jack offers to remember it, or send YEARLY J4 gas. A month before the next one is due, Jack asks if you want the customer reminded, and only texts them if you say yes and they agreed. Send DUE to see what's coming up."],
@@ -48,6 +50,7 @@ const sections: { heading: string; intro?: string; rows: Row[]; plan?: string }[
       ["New quote", "Jack sends back a draft PDF for you to check. Tap Change to fix anything in your own words."],
       ["Finish quote", "When it's right, tap Finish quote for the clean version, ready to go. Forward the PDF yourself on WhatsApp or email, or let Jack send it."],
       ["Send to customer", "Tap Send to customer, or reply SEND, and Jack texts them a link where they can see and accept it. You're told when they do. If Jack asks for their mobile, type it or share their contact."],
+      ["Ask for a deposit", "Say it with the quote, like \"with a 200 deposit\", or send DEPOSIT Q12 200 (or 20%). The customer sees how to pay it when they accept. When it arrives, send DEPOSIT Q12 PAID and it comes off the invoice. The money goes straight to your bank."],
       ["Chase a quote", "Send NUDGE Q12 and Jack sends the customer one friendly follow-up. On Pro Plus, he also asks you about quotes with no answer after 3 days."],
       ["Make invoice", "Turns the quote into an invoice with your bank details. Tap Make an invoice in the Money menu and pick the quote, accepted ones first."],
       ["Quick setup", "Send a photo of one of your old invoices with the caption SETUP. Jack reads your details and bank details off it, and your invoice numbers carry on. Nothing is saved until you reply YES."],
@@ -72,11 +75,11 @@ const sections: { heading: string; intro?: string; rows: Row[]; plan?: string }[
     plan: "Pro",
     intro: "Tap My page in Jack's More menu for a private link. It works once, so don't forward it. You stay logged in as long as you use it at least once a month. To open it like an app, add it to your home screen: on an iPhone in Safari, tap Share then Add to Home Screen; on Android in Chrome, tap ⋮ then Add to Home screen.",
     rows: [
-      ["Today", "Anything overdue, missed calls from the last 24 hours with a Call back button, today's jobs with Call and Directions, and what you're owed."],
+      ["Today", "New job requests, anything overdue, missed calls from the last 24 hours with a Call back button, today's jobs with Call and Directions, and what you're owed."],
       ["Jobs", "Your week, or every job. Change the details or the booking, add photos, mark it done, or cancel it. Tap a free day to book a new job in."],
       ["Customers", "Everyone you've worked for, with their history and your notes, like a gate code. If a customer asks you to remove their details, you can delete them here."],
       ["Money", "What you're owed and how much of it is overdue, then your unpaid invoices (overdue ones first), paid ones and open quotes. Send, Mark as paid, or open the PDF."],
-      ["Settings", "Your details, bank details and logo for quotes and invoices, your next invoice and quote numbers, and your prices. Paste in a whole price list at once."],
+      ["Settings", "Your details, bank details and logo for quotes and invoices, your next invoice and quote numbers, your prices, and your job request page's link. Paste in a whole price list at once."],
     ],
   },
 ];
