@@ -25,7 +25,7 @@ const questions = [
   { question: "What if a customer doesn't want the texts?", answer: "They reply STOP and never get another. We never send marketing." },
   { question: "What if something goes wrong?", answer: "Alerts fall back to a normal text, and we're told straight away." },
   { question: "What if I go on holiday?", answer: "Tell us and we'll pause it, or change the text while you're away." },
-  { question: "What do I need to sign up?", answer: "Your details, plus a public page for your business or a photo of your ID. UK phone rules need it to register your Ask Jack number, and we delete the ID once it's done." },
+  { question: "What do I need to sign up?", answer: "Just a few details, like your business name and mobile network. It's a 5-minute form, and we sort out your Ask Jack number for you." },
   { question: "Can I change plans?", answer: "Yes, any time. Switch between Starter, Pro and Pro Plus online where you manage your payments, or email us and we'll do it." },
   { question: "Is VAT added to the price?", answer: "No. The price you see is the price you pay." },
   { question: "What's the difference between the plans?", answer: "Starter texts back missed calls. Pro adds jobs, quotes and invoices on WhatsApp. Pro Plus has Jack follow up by himself: a reminder about invoices a week overdue, a nudge on quotes gone quiet, a reminder the day before each job, a review request after it, and a reminder when a yearly check or service is due. It also keeps your receipts and expenses for tax." },
