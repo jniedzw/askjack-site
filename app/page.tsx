@@ -506,6 +506,10 @@ export default function Home() {
             <Heading eyebrow="Pricing" title="Simple pricing" center>
               30 days free on any plan. No contract. No VAT on top.
             </Heading>
+            {/* A promise in the terms too (4. Changes). Take this line down after the tenth customer, but leave the terms. */}
+            <p className="mx-auto mt-6 w-fit max-w-2xl rounded-2xl border border-orange-200 bg-orange-50 px-5 py-3 text-center text-ink">
+              <strong>Founding customers:</strong> the first 10 to join keep today&apos;s price for as long as they stay on their plan, even when it goes up.
+            </p>
             <div className="mt-10 grid items-stretch gap-6 md:grid-cols-3">
               {plans.map((plan) => {
                 const main = plan.key === "pro";
