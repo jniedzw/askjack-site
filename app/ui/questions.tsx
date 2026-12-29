@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 
-// Short answers: the Guide has the detail. The first eight show until someone asks for more or searches.
+import { founding } from "./founding";
+
+// Short answers: the Guide has the detail. The first few show until someone asks for more or searches.
 const questions = [
   { question: "Do I need an app?", answer: "No. It all works in WhatsApp, plus a private web page for your jobs and money." },
   { question: "Do I keep my phone number?", answer: "Yes. Only the calls you don't answer go to Jack." },
@@ -11,6 +13,9 @@ const questions = [
   { question: "Can quotes and invoices look like mine?", answer: "Yes: your logo, your colours, and your invoice numbers carry on from your last one." },
   { question: "Will it text my family and friends?", answer: "No. Numbers on your family and friends list never get a text." },
   { question: "What does it cost to start?", answer: "Nothing for 30 days. Cancel before then and you pay nothing." },
+  ...(founding.open
+    ? [{ question: "What's the founding offer?", answer: `${founding.percentOff}% off for our first 10 customers, on any plan, for as long as you stay on it. The discount's added for you at checkout. Once the 10 places have gone, new customers pay the normal price.` }]
+    : []),
   { question: "Can I stop any time?", answer: "Yes. There's no contract, and you can cancel online in a couple of taps." },
   { question: "What about my data?", answer: "It's yours. Download it all any time, and it's never sold." },
   { question: "Can I send quotes and invoices myself?", answer: "Yes. Every quote and invoice comes to you as a PDF, so you can forward it on WhatsApp or by email, or let Jack text it to the customer for you. You can also save it from your own page." },
@@ -39,7 +44,7 @@ const questions = [
   { question: "I'm not great with tech. Is that a problem?", answer: "Not at all. If you can send a WhatsApp, you can use Jack, and we set it up with you." },
 ];
 
-const SHOWN_AT_FIRST = 8;
+const SHOWN_AT_FIRST = founding.open ? 9 : 8;
 
 // Little words that don't say what someone's asking about, so searching ignores them.
 const IGNORED = new Set(
@@ -48,7 +53,7 @@ const IGNORED = new Set(
 
 // Words people might use for the same thing. Each group counts as one word when searching.
 const SAME_MEANING = [
-  ["cost", "price", "fee", "charge", "much", "expensive", "cheap", "monthly", "subscription"],
+  ["cost", "price", "fee", "charge", "much", "expensive", "cheap", "monthly", "subscription", "discount", "offer", "founding"],
   ["pay", "paid", "payment", "money", "bank"],
   ["cancel", "stop", "quit", "leave", "end", "contract", "tie"],
   ["holiday", "away", "pause", "vacation", "break"],

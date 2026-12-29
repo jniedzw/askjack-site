@@ -7,6 +7,7 @@ import SiteFooter from "./ui/site-footer";
 import SiteHeader from "./ui/site-header";
 import StickyTrial from "./ui/sticky-trial";
 import WhatsAppPhone from "./ui/whatsapp-phone";
+import { founding, foundingPrice, withFoundingCode } from "./ui/founding";
 import { trialLink } from "./ui/links";
 import { Phone, WhatsAppHeader, WhatsAppScreen } from "./ui/phone";
 import { Bubble, Buttons } from "./ui/bubble";
@@ -251,6 +252,14 @@ export default function Home() {
       <SiteHeader />
 
       <main className="flex flex-1 flex-col">
+        {/* The founding offer, first thing on the page. Goes when founding.open is false. */}
+        {founding.open && (
+          <Link href="/#pricing" className="bg-brand px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#bf3900] sm:text-base">
+            Founding offer: {founding.percentOff}% off for life for our first 10 customers.{" "}
+            <span className="whitespace-nowrap underline underline-offset-4">See prices</span>
+          </Link>
+        )}
+
         {/* Hero */}
         <section data-has-trial className="relative overflow-hidden bg-night text-white">
           {/* A faint grid and a soft orange glow behind the phone. */}
@@ -506,15 +515,20 @@ export default function Home() {
             <Heading eyebrow="Pricing" title="Simple pricing" center>
               30 days free on any plan. No contract. No VAT on top.
             </Heading>
-            {/* A promise in the terms too (4. Changes). Take this line down after the tenth customer, but leave the terms. */}
-            <p className="mx-auto mt-6 w-fit max-w-2xl rounded-2xl border border-orange-200 bg-orange-50 px-5 py-3 text-center text-ink">
-              <strong>Founding customers:</strong> the first 10 to join keep today&apos;s price for as long as they stay on their plan, even when it goes up.
-            </p>
+            {founding.open && (
+              <div className="mx-auto mt-8 max-w-2xl rounded-2xl border-2 border-brand bg-orange-50 px-6 py-5 text-center text-ink">
+                <p className="text-balance text-xl font-extrabold tracking-tight sm:text-2xl">Founding offer: {founding.percentOff}% off for life</p>
+                <p className="mt-1.5">
+                  For our first 10 customers, on any plan. You keep your price for as long as you stay on your plan, and the discount&apos;s added for you at checkout.
+                </p>
+              </div>
+            )}
             <div className="mt-10 grid items-stretch gap-6 md:grid-cols-3">
               {plans.map((plan) => {
                 const main = plan.key === "pro";
                 // Pro Plus gets a warm tint, so it reads as the step up rather than a plain extra.
                 const plus = plan.key === "plus";
+                const price = founding.open ? foundingPrice(plan.price) : String(plan.price);
                 return (
                   <div
                     key={plan.key}
@@ -526,8 +540,14 @@ export default function Home() {
                     <h3 className="mt-5 text-xl font-bold">{plan.name}</h3>
                     <p className={`mt-1 ${main ? "text-slate-300" : "text-muted"}`}>{plan.blurb}</p>
                     <p className="mt-6 text-5xl font-extrabold tracking-tight">
-                      &pound;{plan.price}<span className={`text-lg font-medium ${main ? "text-slate-300" : "text-muted"}`}> a month</span>
+                      &pound;{price}<span className={`text-lg font-medium ${main ? "text-slate-300" : "text-muted"}`}> a month</span>
                     </p>
+                    {founding.open && (
+                      <p className={`mt-2 text-sm font-semibold ${main ? "text-brand-light" : "text-brand"}`}>
+                        Founding price, {founding.percentOff}% off for life.{" "}
+                        <span className={`whitespace-nowrap font-medium ${main ? "text-slate-300" : "text-muted"}`}>Normal price &pound;{plan.price}.</span>
+                      </p>
+                    )}
                     <ul className={`mt-8 flex-1 space-y-3 border-t pt-8 ${main ? "border-white/10" : "border-slate-200"}`}>
                       {plan.features.map((item) => (
                         <li key={item} className="flex gap-2.5">
@@ -545,14 +565,14 @@ export default function Home() {
                       ))}
                     </ul>
                     <a
-                      href={PAYMENTS_LIVE ? plan.stripe : plan.email}
+                      href={PAYMENTS_LIVE ? withFoundingCode(plan.stripe) : plan.email}
                       className={`mt-10 inline-flex h-13 items-center justify-center rounded-full px-6 text-center font-semibold transition ${main ? "bg-brand text-white shadow-lg shadow-orange-700/30 hover:bg-[#bf3900]" : "border border-slate-300 hover:border-brand hover:text-brand"}`}
                     >
                       Start your 30-day free trial
                     </a>
                     <p className={`mt-3 text-center text-sm ${main ? "text-slate-300" : "text-muted"}`}>
                       {PAYMENTS_LIVE
-                        ? `Your 30 free days start when Jack is set up and working, not when you pay. Then £${plan.price} a month. Cancel any time.`
+                        ? `Your 30 free days start when Jack is set up and working, not when you pay. Then £${price} a month. Cancel any time.`
                         : "We'll be in touch within one working day."}
                     </p>
                   </div>
