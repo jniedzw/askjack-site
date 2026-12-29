@@ -66,7 +66,8 @@ const sections: { heading: string; intro?: string; rows: Row[]; plan?: string }[
       ["Payment reminders (Pro Plus)", "Turn it on in Settings on My page, and Jack texts one polite reminder when an invoice you've sent is a week overdue."],
       ["Mark as paid", "Tell Jack which invoice has been paid."],
       ["My quotes", "Your open quotes: drafts to check, ones ready to send, and ones waiting for an answer."],
-      ["Receipts (Pro Plus)", "Send a photo of a receipt with the caption RECEIPT, or tap Add a receipt in the Money menu. Jack reads the shop, date, total and VAT and saves it when you reply YES. Or type it, like EXPENSE Screwfix 42.50 materials. Send TAX for this tax quarter's money in and out, ready for your accountant. Jack doesn't send anything to HMRC."],
+      ["Receipts (Pro Plus)", "Send a photo of a receipt with the caption RECEIPT, or tap Add a receipt in the Money menu. Jack reads the shop, date, total and VAT and saves it when you reply YES. Or type it, like EXPENSE Screwfix 42.50 materials. Send TAX for this tax quarter's money in and out. Jack doesn't send anything to HMRC."],
+      ["Your accountant (Pro Plus)", "Send ACCOUNTANT for a private link to forward to them, or tap For your accountant in Money on My page. They see your money in, money out and receipts for that tax quarter and can download them, with no login. They don't see your customers' phone numbers, addresses or your notes. Send ACCOUNTANT LAST for last quarter or ACCOUNTANT YEAR for the tax year. Links stop after 30 days, and you can turn one off sooner on My page."],
       ["Reviews (Pro Plus)", "If a customer ticked the box when they accepted, Jack asks them for a review the day after the job."],
     ],
   },
@@ -86,7 +87,7 @@ const sections: { heading: string; intro?: string; rows: Row[]; plan?: string }[
 
 const goodToKnow = [
   "Jack never makes up a price. Prices come from you or your saved list, and you check every quote before it goes.",
-  "Send EXPORT any time for all your jobs, quotes and invoices as a spreadsheet, ready for your accountant. For your job photos too, tap Download in Settings on My page.",
+  "Send EXPORT any time for all your jobs, quotes and invoices as a spreadsheet. For your job photos too, tap Download in Settings on My page.",
   "Jack only texts your customers about their own job. No marketing, ever.",
   "Stuck? Send HELP to Jack, or email hello@askjack.uk.",
   "To update your card, download receipts or cancel, use Manage subscription at the bottom of askjack.uk.",

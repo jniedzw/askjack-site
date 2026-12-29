@@ -48,6 +48,7 @@ const sections = [
     heading: "Who we share it with",
     body: [
       "The tradesperson you contacted.",
+      "The tradesperson's accountant, if the tradesperson sends them a private link to their records. It shows customers' names and what they paid, but not phone numbers, addresses or notes, and it stops working after 30 days.",
       "Twilio, who carry our calls and text messages. Twilio may process data outside the UK, using legal safeguards.",
       "Render, who host our service on servers in the EU. Render's own suppliers may process data outside the UK, using legal safeguards.",
       "Meta, who run WhatsApp, which tradespeople use to message Jack. Meta may process data outside the UK, using legal safeguards.",
