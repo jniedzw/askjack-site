@@ -68,7 +68,7 @@ const plans = [
       "Get paid sooner: Jack chases invoices a week overdue",
       "Win more quotes: Jack spots the ones gone quiet and offers to chase",
       "Repeat work every year: Jack reminds customers when their gas check, boiler service or EICR is due",
-      "Tax time sorted: snap a receipt and Jack keeps your expenses, ready for your accountant",
+      "Tax time sorted: snap a receipt, then send your accountant one private link with the lot",
       "More Google reviews: Jack asks customers for one after the job, if they agreed",
       "Fewer no-shows: customers get a reminder the day before",
       "No extra work: it all runs by itself, and you can switch any of it off",
@@ -469,7 +469,7 @@ export default function Home() {
                 icon="RECEIPT"
                 plan="Pro Plus"
                 title="Receipts sorted for tax"
-                body="Snap a receipt and Jack reads the shop, total and VAT. Send TAX to see each quarter's money in and out, ready for your accountant. No shoebox of receipts in the van."
+                body="Snap a receipt and Jack reads the shop, total and VAT. Send TAX to see each quarter's money in and out, then share it all with your accountant by private link. No shoebox of receipts in the van."
               >
                 <MiniChat label="A WhatsApp chat with Jack: saving a receipt from a photo">
                   <Bubble from="you" time="16:48">📷 Photo · RECEIPT</Bubble>
