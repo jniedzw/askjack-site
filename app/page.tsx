@@ -7,7 +7,7 @@ import SiteFooter from "./ui/site-footer";
 import SiteHeader from "./ui/site-header";
 import StickyTrial from "./ui/sticky-trial";
 import WhatsAppPhone from "./ui/whatsapp-phone";
-import { founding, foundingPrice, withFoundingCode } from "./ui/founding";
+import { founding } from "./ui/founding";
 import { trialLink } from "./ui/links";
 import { Phone, WhatsAppHeader, WhatsAppScreen } from "./ui/phone";
 import { Bubble, Buttons } from "./ui/bubble";
@@ -21,6 +21,7 @@ const plans = [
     key: "starter",
     name: "Starter",
     price: 29,
+    founding: { price: 17, code: "FOUNDING17" },
     tag: "Missed calls only",
     blurb: "Never lose a job to a missed call.",
     stripe: "https://buy.stripe.com/9B600kbXO4cZeB4aIw8ww04",
@@ -37,6 +38,7 @@ const plans = [
     key: "pro",
     name: "Pro",
     price: 49,
+    founding: { price: 29, code: "FOUNDING29" },
     tag: "Recommended",
     blurb: "Jack runs your admin, start to finish.",
     stripe: "https://buy.stripe.com/4gMcN68LC6l7boS7wk8ww03",
@@ -56,6 +58,7 @@ const plans = [
     key: "plus",
     name: "Pro Plus",
     price: 65,
+    founding: { price: 39, code: "FOUNDING39" },
     tag: "Jack brings in more work",
     blurb: "More work and money in, with less chasing.",
     stripe: "https://buy.stripe.com/5kQ00ke5W38V64y6sg8ww05",
@@ -528,7 +531,9 @@ export default function Home() {
                 const main = plan.key === "pro";
                 // Pro Plus gets a warm tint, so it reads as the step up rather than a plain extra.
                 const plus = plan.key === "plus";
-                const price = founding.open ? foundingPrice(plan.price) : String(plan.price);
+                const price = founding.open ? plan.founding.price : plan.price;
+                // Stripe fills the discount code in by itself when it's on the end of the payment link.
+                const pay = founding.open ? `${plan.stripe}?prefilled_promo_code=${plan.founding.code}` : plan.stripe;
                 return (
                   <div
                     key={plan.key}
@@ -565,7 +570,7 @@ export default function Home() {
                       ))}
                     </ul>
                     <a
-                      href={PAYMENTS_LIVE ? withFoundingCode(plan.stripe) : plan.email}
+                      href={PAYMENTS_LIVE ? pay : plan.email}
                       className={`mt-10 inline-flex h-13 items-center justify-center rounded-full px-6 text-center font-semibold transition ${main ? "bg-brand text-white shadow-lg shadow-orange-700/30 hover:bg-[#bf3900]" : "border border-slate-300 hover:border-brand hover:text-brand"}`}
                     >
                       Start your 30-day free trial
