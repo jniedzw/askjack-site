@@ -39,7 +39,7 @@ const sections = [
   {
     heading: "4. Changes",
     body: [
-      "We'll give you at least 30 days' notice in writing before changing the price or taking away a feature you use. If you don't agree, you can stop before the change. If we've agreed a special price with you, it stays the same unless we give you that notice.",
+      "We'll give you at least 30 days' notice in writing before changing the price or taking away a feature you use. If you don't agree, you can stop before the change. If we've agreed a special price with you, it stays the same unless we give you that notice. If you joined as one of our first 10 customers, your plan's price won't go up for as long as you stay on it.",
     ],
   },
   {
@@ -89,7 +89,7 @@ const sections = [
 
 export default function Terms() {
   return (
-    <PageShell eyebrow="Legal" title="Terms" intro={<p className="text-base">Last updated: 21 December 2026</p>}>
+    <PageShell eyebrow="Legal" title="Terms" intro={<p className="text-base">Last updated: 28 December 2026</p>}>
       {sections.map((section) => (
         <section key={section.heading} className="mt-8">
           <h2 className="text-lg font-bold">{section.heading}</h2>
