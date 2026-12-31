@@ -11,7 +11,7 @@ import { Phone, WhatsAppHeader, WhatsAppScreen } from "../ui/phone";
 export const metadata: Metadata = {
   title: "Ask Jack for accountants | Client receipts on WhatsApp",
   description:
-    "Your clients send Jack a photo of each receipt on WhatsApp. You check them and download a spreadsheet with the photos. Try it with 3 clients free, then £5 a month for each client.",
+    "Your clients send Jack a photo of each receipt on WhatsApp. You check them and download a spreadsheet with the photos. Try it with 3 clients free, then from £15 a month.",
 };
 
 // Opens an email with the things we need to set a firm up.
@@ -32,6 +32,15 @@ const details = [
   "Correct a receipt yourself, next to its photo",
   "Works for any client, not only tradespeople",
   "Works on any computer, tablet or phone",
+];
+
+// The same packages as FIRM_PACKAGES in the app's billing.py, and in Stripe. Change all three together.
+const packages = [
+  { clients: 5, price: 15 },
+  { clients: 10, price: 25 },
+  { clients: 25, price: 59 },
+  { clients: 50, price: 99 },
+  { clients: 100, price: 169 },
 ];
 
 const questions = [
@@ -127,19 +136,24 @@ export default function Accountants() {
 
       <section className="mt-14" id="price">
         <h2 className="text-2xl font-extrabold tracking-tight">What it costs</h2>
-        <div className="mt-5 grid gap-5 sm:grid-cols-2">
-          <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
-            <h3 className="font-bold">Clients who send you receipts</h3>
-            <p className="mt-3"><span className="text-4xl font-extrabold tracking-tight">£5</span> <span className="text-muted">a month for each client</span></p>
-            <p className="mt-3 leading-7 text-muted">Try it with 3 clients free first. Your clients pay nothing, and you can cancel any time.</p>
-          </div>
-          <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
-            <h3 className="font-bold">Tradespeople on Ask Jack Pro Plus</h3>
-            <p className="mt-3"><span className="text-4xl font-extrabold tracking-tight">Free</span> <span className="text-muted">for you</span></p>
-            <p className="mt-3 leading-7 text-muted">
-              They already pay for <Link href="/#pricing" className="font-semibold text-ink underline">Ask Jack</Link>. If they choose to connect to you, you see their money in, money out and receipts.
-            </p>
-          </div>
+        <p className="mt-2 leading-7 text-muted">Try it with 3 clients free. When you need more, pick a package on your own page. Your clients pay nothing.</p>
+        <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
+          {packages.map((item) => (
+            <li key={item.clients} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm last:col-span-2 sm:last:col-span-1">
+              <h3 className="text-sm font-bold">Up to {item.clients} clients</h3>
+              <p className="mt-2"><span className="text-3xl font-extrabold tracking-tight">£{item.price}</span> <span className="block text-sm text-muted">a month</span></p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 leading-7 text-muted">
+          Your 3 free clients come on top. Change package or cancel any time. Need more than 100?{" "}
+          <a href={`mailto:${email}`} className="font-semibold text-ink underline">Email us</a>.
+        </p>
+        <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 className="font-bold">Tradespeople on Ask Jack Pro Plus are free for you</h3>
+          <p className="mt-2 leading-7 text-muted">
+            They already pay for <Link href="/#pricing" className="font-semibold text-ink underline">Ask Jack</Link>. If they choose to connect to you, you see their money in, money out and receipts.
+          </p>
         </div>
       </section>
 

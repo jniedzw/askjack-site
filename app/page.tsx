@@ -620,7 +620,7 @@ export default function Home() {
                 <Heading eyebrow="For accountants" title="Get your clients' receipts on WhatsApp">
                   They send Jack a photo. He reads it. You check it and download the lot in a spreadsheet.
                 </Heading>
-                <p className="mt-4 leading-7">Try it with 3 clients free, then it&apos;s £5 a month for each client.</p>
+                <p className="mt-4 leading-7">Try it with 3 clients free. Packages start at £15 a month for up to 5 clients.</p>
                 <Link
                   href="/accountants"
                   className="mt-7 inline-flex h-13 items-center justify-center rounded-full bg-ink px-7 text-center font-semibold text-white transition hover:bg-slate-700"
