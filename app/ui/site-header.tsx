@@ -46,9 +46,11 @@ export default function SiteHeader({ minimal = false }: { minimal?: boolean }) {
               <Link
                 href={trialLink}
                 onClick={close}
-                className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-brand px-4 text-sm font-semibold text-white shadow-sm shadow-orange-700/25 transition hover:bg-[#bf3900]"
+                className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-brand px-3 text-sm min-[360px]:px-4 font-semibold text-white shadow-sm shadow-orange-700/25 transition hover:bg-[#bf3900]"
               >
-                Start free trial
+                {/* The shortest phones only have room for "Free trial" beside the name. */}
+                <span className="hidden min-[360px]:inline">Start free trial</span>
+                <span className="min-[360px]:hidden">Free trial</span>
               </Link>
               <button
                 type="button"
