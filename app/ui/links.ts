@@ -5,6 +5,10 @@ export const manageSubscription = "https://billing.stripe.com/p/login/5kQ8wQ0f64
 
 export const email = "hello@askjack.uk";
 
+// The accountants' own pages, in the app.
+export const accountantLogin = "https://app.askjack.uk/firm";
+export const accountantTerms = "https://app.askjack.uk/firm/terms";
+
 // The menu. Section links start with "/" so they work from every page, not just the home page.
 export const menu = [
   { href: "/#how", label: "How it works" },
