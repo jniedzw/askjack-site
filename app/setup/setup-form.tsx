@@ -6,6 +6,9 @@ import { type FormEvent, type ReactNode, useEffect, useState } from "react";
 // The Ask Jack app, which checks and saves the answers. Set NEXT_PUBLIC_API_URL to try it locally.
 const API = process.env.NEXT_PUBLIC_API_URL ?? "https://trade-office.onrender.com";
 
+// The first and last day they can ask to be set up on. The app works these out, so they match what it accepts.
+type SetupDays = { first: string; last: string };
+
 type Status = "checking" | "bad-link" | "ready" | "sending" | "sent";
 
 export default function SetupForm() {
@@ -14,6 +17,8 @@ export default function SetupForm() {
   const [alreadySent, setAlreadySent] = useState(false);
   const [plan, setPlan] = useState("");
   const [problem, setProblem] = useState("");
+  const [days, setDays] = useState<SetupDays | null>(null);
+  const [day, setDay] = useState("");
 
   // Check the link works before showing the form, so nobody fills it in for nothing.
   // A link with no code can't work, so that's decided while rendering, below, with no request.
@@ -21,8 +26,9 @@ export default function SetupForm() {
     if (!code) return;
     fetch(`${API}/setup-form/${encodeURIComponent(code)}`)
       .then((response) => (response.ok ? response.json() : Promise.reject()))
-      .then((data: { sent: boolean }) => {
+      .then((data: { sent: boolean; first_day?: string; last_day?: string }) => {
         setAlreadySent(data.sent);
+        if (data.first_day && data.last_day) setDays({ first: data.first_day, last: data.last_day });
         setStatus("ready");
       })
       .catch(() => setStatus("bad-link"));
@@ -61,7 +67,7 @@ export default function SetupForm() {
   if (status === "sent") {
     return (
       <Notice title="Thanks, that's everything">
-        We&apos;ve got your details. If you have a logo, or a photo of an old invoice or price list, send them to us on
+        We&apos;ve got your details.{day && ` You asked to be set up on ${longDay(day)}: we'll message you to confirm it.`} If you have a logo, or a photo of an old invoice or price list, send them to us on
         WhatsApp. Speak soon!
       </Notice>
     );
@@ -129,6 +135,15 @@ export default function SetupForm() {
         </Section>
       )}
 
+      {days && (
+        <Section title="When suits you to get set up?" intro="It's about 30 minutes on a WhatsApp video call. Pick a day and we'll message you to confirm it.">
+          <DayPicker days={days} chosen={day} onChoose={setDay} />
+          {day && (
+            <Choice name="setup_time" label={`What time on ${longDay(day)}?`} options={["Morning", "Afternoon", "Evening"]} />
+          )}
+        </Section>
+      )}
+
       <Section title="Anything else?">
         <Field name="notes" label="Anything we should know" max={1000} long />
       </Section>
@@ -179,6 +194,71 @@ function Section({ title, intro, children }: { title: string; intro?: string; ch
 
 const inputClass =
   "mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2 text-base text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
+
+// Days are worked out in UTC from start to finish, so the clocks changing can't skip or repeat one.
+const DAY = 24 * 60 * 60 * 1000;
+const asDate = (day: string) => new Date(`${day}T00:00:00Z`);
+const asText = (date: Date) => date.toISOString().slice(0, 10);
+const format = (date: Date, parts: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat("en-GB", { ...parts, timeZone: "UTC" }).format(date);
+const longDay = (day: string) => format(asDate(day), { weekday: "long", day: "numeric", month: "long" }).replace(",", "");
+
+/** Every day from the Monday before the first one to the Sunday after the last, in weeks. */
+function weeksOf({ first, last }: SetupDays) {
+  const start = asDate(first).getTime() - ((asDate(first).getUTCDay() + 6) % 7) * DAY;
+  const weeks: string[][] = [];
+  for (let monday = start; monday <= asDate(last).getTime(); monday += 7 * DAY) {
+    weeks.push(Array.from({ length: 7 }, (_, index) => asText(new Date(monday + index * DAY))));
+  }
+  return weeks;
+}
+
+/** A calendar of radio buttons, so it works with a keyboard and goes in with the rest of the form. */
+function DayPicker({ days, chosen, onChoose }: { days: SetupDays; chosen: string; onChoose: (day: string) => void }) {
+  return (
+    <div role="radiogroup" aria-label="Day for your setup call">
+      <div aria-hidden className="grid grid-cols-7 text-center text-xs font-semibold text-muted">
+        {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((name) => (
+          <span key={name}>{name}</span>
+        ))}
+      </div>
+      {weeksOf(days).map((week) => (
+        <div key={week[0]} className="mt-1 grid grid-cols-7 gap-1">
+          {week.map((day, index) => {
+            const date = asDate(day);
+            // The month shows on the first day you can pick and on each 1st.
+            const month = day === days.first || date.getUTCDate() === 1 ? format(date, { month: "short" }) : "";
+            if (day < days.first || day > days.last) {
+              return <span key={day} aria-hidden className="grid h-13 place-items-center text-slate-300">{date.getUTCDate()}</span>;
+            }
+            return (
+              <label
+                key={day}
+                className={`relative grid h-13 cursor-pointer place-items-center content-center rounded-lg border border-slate-200 font-semibold leading-tight hover:border-brand has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/40 ${index > 4 ? "bg-slate-50" : "bg-white"}`}
+              >
+                <input
+                  type="radio"
+                  name="setup_day"
+                  value={day}
+                  checked={chosen === day}
+                  onChange={() => onChoose(day)}
+                  aria-label={longDay(day)}
+                  className="absolute inset-0 cursor-pointer appearance-none"
+                />
+                {month && <span className="text-[0.6875rem] font-medium">{month}</span>}
+                {date.getUTCDate()}
+              </label>
+            );
+          })}
+        </div>
+      ))}
+      <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-3 has-[:checked]:border-brand has-[:checked]:bg-orange-50">
+        <input type="radio" name="setup_day" value="" checked={!chosen} onChange={() => onChoose("")} className="accent-brand" />
+        Not sure yet, message me
+      </label>
+    </div>
+  );
+}
 
 function Field({
   name,

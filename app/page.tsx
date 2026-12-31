@@ -8,13 +8,18 @@ import SiteHeader from "./ui/site-header";
 import StickyTrial from "./ui/sticky-trial";
 import WhatsAppPhone from "./ui/whatsapp-phone";
 import { founding } from "./ui/founding";
-import { trialLink } from "./ui/links";
+import { email, trialLink } from "./ui/links";
 import { Phone, WhatsAppHeader, WhatsAppScreen } from "./ui/phone";
 import { Bubble, Buttons } from "./ui/bubble";
 
 // The plan buttons go straight to Stripe's payment pages: 30 days free, card taken, nothing charged
 // until the trial ends. Set to false to send people to email instead.
 const PAYMENTS_LIVE = true;
+
+// For anyone not ready to pay yet. It opens an email with the first line started for them.
+const askJames = `mailto:${email}?subject=${encodeURIComponent("Is Ask Jack right for me?")}&body=${encodeURIComponent(
+  "Hi James,\n\nI'm a [your trade] and I'd like to know: ",
+)}`;
 
 const plans = [
   {
@@ -370,9 +375,9 @@ export default function Home() {
                 <div className="flex items-center justify-center px-6 pb-8 pt-2 sm:px-8 lg:py-8">
                   <Image
                     src="/my-page-today.jpg"
-                    alt="Ask Jack's own page on a phone: an overdue invoice, a missed call with a Call back button, and today's jobs with Call, Directions and Done"
+                    alt="Ask Jack's own page on a phone: an overdue invoice, a new job request, and today's jobs with Call, Directions and Done"
                     width={780}
-                    height={1250}
+                    height={1400}
                     sizes="(min-width: 1024px) 18rem, 80vw"
                     className="w-full max-w-[15rem] rounded-3xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
                   />
@@ -589,6 +594,20 @@ export default function Home() {
                   </div>
                 );
               })}
+            </div>
+            <div className="mt-8 flex flex-col items-center justify-between gap-5 rounded-2xl border border-slate-200 bg-slate-50 px-6 py-6 text-center sm:flex-row sm:text-left">
+              <div>
+                <p className="text-lg font-bold">Not sure if it&apos;s right for you?</p>
+                <p className="mt-1 text-muted">
+                  Ask James, who sets every customer up. Email <a href={askJames} className="font-semibold text-ink underline">{email}</a> and say what you do.
+                </p>
+              </div>
+              <a
+                href={askJames}
+                className="inline-flex h-13 shrink-0 items-center justify-center rounded-full bg-ink px-7 text-center font-semibold text-white transition hover:bg-slate-700"
+              >
+                Message James
+              </a>
             </div>
           </div>
         </section>

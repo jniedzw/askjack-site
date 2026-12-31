@@ -24,7 +24,7 @@ const sections = [
       "If you are a tradesperson using Ask Jack: your name, business name, business address, mobile number, bank details for your invoices, your prices, the messages you send to Jack, and any receipts and expenses you save with him.",
       "If you send receipts to Jack for your accountant: the name your accountant gave us for you, your mobile number, your messages, and photos of your receipts with what they say. We make the photos smaller and remove hidden details from them, such as where they were taken. If you tap your accountant's link but don't say yes, we forget your number within two days.",
       "If you are an accountant using Ask Jack: your name, your firm's name, the mobile number you log in with, and a cookie that keeps you logged in.",
-      "If you fill in our setup form before you start: the details above, plus your email address, your mobile network and type of phone, and any family and friends numbers you want left out of missed-call texts. We delete the form once your details are set up.",
+      "If you fill in our setup form before you start: the details above, plus your email address, your mobile network and type of phone, any family and friends numbers you want left out of missed-call texts, and when you'd like to be set up. We delete the form once your details are set up.",
       "If you log in to your Ask Jack page: one cookie that keeps you logged in. We don't use advertising or tracking cookies.",
       "If you visit askjack.uk: we count visits with Cloudflare Web Analytics, which shows us totals like pages viewed, country and device type. It uses no cookies and doesn't identify you.",
       "If you email us: your email address and what you send us.",
