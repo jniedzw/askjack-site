@@ -4,7 +4,7 @@ import Link from "next/link";
 import { email, manageSubscription, menu } from "./links";
 
 const columns = [
-  { heading: "Ask Jack", links: [...menu, { href: "/accountants", label: "For accountants" }] },
+  { heading: "Ask Jack", links: menu },
   {
     heading: "Help",
     links: [
