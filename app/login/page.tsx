@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import PageShell from "../ui/page-shell";
-import { email, manageSubscription } from "../ui/links";
+import { accountantLogin, email, manageSubscription } from "../ui/links";
 
 export const metadata: Metadata = {
   title: "Log in | Ask Jack",
@@ -44,6 +44,20 @@ export default function Login() {
           className="mt-5 inline-flex h-12 items-center justify-center rounded-full bg-brand px-6 font-semibold text-white shadow-sm shadow-orange-700/25 transition hover:bg-[#bf3900]"
         >
           Manage subscription
+        </a>
+      </section>
+
+      <section className="mt-6 rounded-3xl bg-slate-50 p-7">
+        <h2 className="text-lg font-bold">Are you an accountant?</h2>
+        <p className="mt-2 leading-7 text-muted">
+          Log in with your mobile and we&apos;ll text you a code. Not using Ask Jack yet?{" "}
+          <Link href="/accountants" className="font-semibold text-ink underline">See how it works</Link>.
+        </p>
+        <a
+          href={accountantLogin}
+          className="mt-5 inline-flex h-12 items-center justify-center rounded-full border border-slate-300 bg-white px-6 font-semibold text-ink transition hover:bg-slate-100"
+        >
+          Accountant login
         </a>
       </section>
 
