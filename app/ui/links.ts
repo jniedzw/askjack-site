@@ -15,6 +15,7 @@ export const menu = [
   { href: "/#features", label: "Features" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#questions", label: "FAQs" },
+  { href: "/accountants", label: "For accountants" },
 ];
 
 export const trialLink = "/#pricing";

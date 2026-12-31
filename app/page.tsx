@@ -270,10 +270,16 @@ export default function Home() {
           <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-10 h-[32rem] w-[32rem] rounded-full bg-brand/30 blur-3xl" />
           <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.1fr_1fr]">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm font-medium text-slate-200">
-                <span className="h-2 w-2 rounded-full bg-[#25d366]" aria-hidden="true" />
-                For UK tradespeople
-              </p>
+              {/* Who this page is for, and the way out for accountants, at the top where both will see it. */}
+              <div className="flex flex-wrap items-center gap-x-4 text-sm">
+                <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-medium text-slate-200">
+                  <span className="h-2 w-2 rounded-full bg-[#25d366]" aria-hidden="true" />
+                  For UK tradespeople
+                </p>
+                <Link href="/accountants" className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4">
+                  I&apos;m an accountant
+                </Link>
+              </div>
               <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">
                 Your business admin. <span className="text-brand-light">Sorted by Jack.</span>
               </h1>
@@ -583,6 +589,31 @@ export default function Home() {
                   </div>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* Accountants: a different customer, so it's one card that leads to their own page. */}
+        <section id="accountants" className="border-t border-slate-200 bg-white">
+          <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
+            <div className="grid items-center gap-10 overflow-hidden rounded-3xl bg-slate-100 px-6 pt-8 sm:px-10 sm:pt-10 md:grid-cols-[1.1fr_1fr]">
+              <div className="md:pb-10">
+                <Heading eyebrow="For accountants" title="Get your clients' receipts on WhatsApp">
+                  They send Jack a photo. He reads it. You check it and download the lot in a spreadsheet.
+                </Heading>
+                <p className="mt-4 leading-7">Try it with 3 clients free, then it&apos;s £5 a month for each client.</p>
+                <Link
+                  href="/accountants"
+                  className="mt-7 inline-flex h-13 items-center justify-center rounded-full bg-ink px-7 text-center font-semibold text-white transition hover:bg-slate-700"
+                >
+                  See the accountants page
+                </Link>
+              </div>
+              {/* The top of the real page. The rest of the picture runs off the bottom of the card. */}
+              <div className="mx-auto h-72 w-full max-w-md overflow-hidden rounded-t-2xl border border-b-0 border-slate-200 bg-white shadow-xl sm:h-96">
+                <Image src="/accountant-clients.jpg" width={932} height={1124} sizes="(min-width: 768px) 28rem, 90vw" className="w-full"
+                  alt="An accountant's list of clients, showing who has sent receipts. The names are made up." />
+              </div>
             </div>
           </div>
         </section>
