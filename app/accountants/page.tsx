@@ -7,17 +7,13 @@ import { Bubble } from "../ui/bubble";
 import { accountantLogin, accountantTerms, email } from "../ui/links";
 import PageShell from "../ui/page-shell";
 import { Phone, WhatsAppHeader, WhatsAppScreen } from "../ui/phone";
+import TryForm from "./try-form";
 
 export const metadata: Metadata = {
   title: "Ask Jack for accountants | Client receipts on WhatsApp",
   description:
     "Your clients send Jack a photo of each receipt on WhatsApp. You check them and download a spreadsheet with the photos. Try it with 3 clients free, then from £15 a month.",
 };
-
-// Opens an email with the things we need to set a firm up.
-const askToTry = `mailto:${email}?subject=${encodeURIComponent("Trying Ask Jack for accountants")}&body=${encodeURIComponent(
-  "Hi, I'd like to try Ask Jack with 3 clients.\n\nFirm:\nMy name:\nMobile to log in with:\n",
-)}`;
 
 const steps = [
   { title: "Send each client a link", body: "Add their name and you get a link to send them. It opens WhatsApp, where Jack asks them to agree first. There's no app or password for them." },
@@ -41,6 +37,13 @@ const packages = [
   { clients: 25, price: 59 },
   { clients: 50, price: 99 },
   { clients: 100, price: 169 },
+];
+
+const safety = [
+  { title: "Where receipts are kept", body: "On servers in the EU. Everything is encrypted on its way there, and so are our backups." },
+  { title: "Who can see them", body: "Your firm, and no other firm. We only look if something needs fixing. You log in with a code we text to your mobile." },
+  { title: "What the AI does", body: "It reads each photo to fill in the figures. The AI company, Anthropic, doesn't train its models on them, and normally deletes them within 30 days." },
+  { title: "How they're deleted", body: "Delete a receipt or a client whenever you like. If you leave, you have 30 days to download everything, then we delete it." },
 ];
 
 const questions = [
@@ -68,9 +71,10 @@ export default function Accountants() {
         <>
           <p>They send Jack a photo. He reads it. You check it and download the lot in a spreadsheet.</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-base">
-            <MainButton href={askToTry}>Try it with 3 clients free</MainButton>
+            <MainButton href="#try">Try it with 3 clients free</MainButton>
             <a href={accountantLogin} className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4">Log in</a>
           </div>
+          <p className="mt-3 text-base">No card and no time limit.</p>
         </>
       }
     >
@@ -136,7 +140,7 @@ export default function Accountants() {
 
       <section className="mt-14" id="price">
         <h2 className="text-2xl font-extrabold tracking-tight">What it costs</h2>
-        <p className="mt-2 leading-7 text-muted">Try it with 3 clients free. When you need more, pick a package on your own page. Your clients pay nothing.</p>
+        <p className="mt-2 leading-7 text-muted">Your first 3 clients are free, with no card and no time limit. When you need more, pick a package on your own page after you log in. Your clients pay nothing.</p>
         <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
           {packages.map((item) => (
             <li key={item.clients} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm last:col-span-2 sm:last:col-span-1">
@@ -146,7 +150,7 @@ export default function Accountants() {
           ))}
         </ul>
         <p className="mt-4 leading-7 text-muted">
-          Your 3 free clients come on top. Change package or cancel any time. Need more than 100?{" "}
+          Your 3 free clients come on top. No VAT to add. Change package or cancel any time. Need more than 100?{" "}
           <a href={`mailto:${email}`} className="font-semibold text-ink underline">Email us</a>.
         </p>
         <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -155,6 +159,22 @@ export default function Accountants() {
             They already pay for <Link href="/#pricing" className="font-semibold text-ink underline">Ask Jack</Link>. If they choose to connect to you, you see their money in, money out and receipts.
           </p>
         </div>
+      </section>
+
+      <section className="mt-14" id="safety">
+        <h2 className="text-2xl font-extrabold tracking-tight">Keeping your clients&apos; receipts safe</h2>
+        <dl className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          {safety.map((item) => (
+            <div key={item.title}>
+              <dt className="font-bold">{item.title}</dt>
+              <dd className="mt-1 leading-7 text-muted">{item.body}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-5 leading-7 text-muted">
+          We&apos;re registered with the Information Commissioner&apos;s Office, number ZC288840. The{" "}
+          <Link href="/privacy" className="font-semibold text-ink underline">privacy page</Link> has the full details.
+        </p>
       </section>
 
       <section className="mt-14">
@@ -173,13 +193,13 @@ export default function Accountants() {
         </p>
       </section>
 
-      <section className="mt-14 rounded-3xl bg-ink p-7 text-white sm:p-9">
-        <h2 className="text-2xl font-extrabold tracking-tight">Try it with 3 clients</h2>
+      <section id="try" className="relative mt-14 scroll-mt-24 rounded-3xl bg-ink p-5 text-white sm:p-9">
+        <h2 className="text-2xl font-extrabold tracking-tight">Try it with 3 clients free</h2>
         <p className="mt-2 leading-7 text-slate-300">
-          Email your firm&apos;s name, your name and the mobile you want to log in with to{" "}
-          <a href={`mailto:${email}`} className="font-semibold text-white underline">{email}</a>, and we&apos;ll set you up.
+          No card and no time limit. Tell us who you are, and we&apos;ll send you a login. Rather email? It&apos;s{" "}
+          <a href={`mailto:${email}`} className="font-semibold text-white underline">{email}</a>.
         </p>
-        <div className="mt-5"><MainButton href={askToTry}>Email us to try it</MainButton></div>
+        <TryForm />
       </section>
     </PageShell>
   );
