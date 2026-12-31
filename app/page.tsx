@@ -276,13 +276,13 @@ export default function Home() {
           <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.1fr_1fr]">
             <div>
               {/* Who this page is for, and the way out for accountants, at the top where both will see it. */}
-              <div className="flex flex-wrap items-center gap-x-4 text-sm">
-                <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-medium text-slate-200">
-                  <span className="h-2 w-2 rounded-full bg-[#25d366]" aria-hidden="true" />
+              <div className="flex flex-wrap items-center gap-2 text-sm sm:gap-3">
+                <p className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 sm:px-4 font-medium text-slate-200">
+                  <span className="hidden h-2 w-2 rounded-full bg-[#25d366] sm:block" aria-hidden="true" />
                   For UK tradespeople
                 </p>
-                <Link href="/accountants" className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4">
-                  I&apos;m an accountant
+                <Link href="/accountants" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-3 font-semibold text-ink sm:px-4 shadow-sm transition hover:bg-orange-100">
+                  I&apos;m an accountant <span aria-hidden="true" className="hidden sm:inline">→</span>
                 </Link>
               </div>
               <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">
@@ -617,10 +617,10 @@ export default function Home() {
           <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
             <div className="grid items-center gap-10 overflow-hidden rounded-3xl bg-slate-100 px-6 pt-8 sm:px-10 sm:pt-10 md:grid-cols-[1.1fr_1fr]">
               <div className="md:pb-10">
-                <Heading eyebrow="For accountants" title="Get your clients' receipts on WhatsApp">
-                  They send Jack a photo. He reads it. You check it and download the lot in a spreadsheet.
+                <Heading eyebrow="For accountants" title="Your clients send receipts on WhatsApp">
+                  They send a photo and Jack reads it. You check it, then download the lot in a spreadsheet.
                 </Heading>
-                <p className="mt-4 leading-7">Try it with 3 clients free. Packages start at £15 a month for up to 5 clients.</p>
+                <p className="mt-4 leading-7">Free for 60 days with up to 3 clients. Then from £15 a month for up to 5.</p>
                 <Link
                   href="/accountants"
                   className="mt-7 inline-flex h-13 items-center justify-center rounded-full bg-ink px-7 text-center font-semibold text-white transition hover:bg-slate-700"

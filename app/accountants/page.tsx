@@ -12,7 +12,7 @@ import TryForm from "./try-form";
 export const metadata: Metadata = {
   title: "Ask Jack for accountants | Client receipts on WhatsApp",
   description:
-    "Your clients send Jack a photo of each receipt on WhatsApp. You check them and download a spreadsheet with the photos. Try it with 3 clients free, then from £15 a month.",
+    "Your clients send Jack a photo of each receipt on WhatsApp. You check them and download a spreadsheet with the photos. Try it free for 60 days with 3 clients, then from £15 a month.",
 };
 
 const steps = [
@@ -47,6 +47,8 @@ const safety = [
 ];
 
 const questions = [
+  { question: "What happens after the 60 days?", answer: "You pick a package to carry on. If you don't, your clients can't send any more receipts, but you can still log in and download what they've sent. You're never charged unless you choose a package." },
+  { question: "When do the 60 days start?", answer: "The first time you log in and agree to the terms, not when you fill in the form." },
   { question: "Does it connect to my accounting software?", answer: "Not at the moment. You download an Excel spreadsheet with the date, shop, category, total and VAT for each receipt." },
   { question: "Can Jack get a receipt wrong?", answer: "Yes. AI reads the photos, so check the figures before you use them. Every photo stays next to its figures, and Jack marks the ones he isn't sure about." },
   { question: "Does Jack give tax advice or send anything to HMRC?", answer: "No. He only collects and reads the receipts. The rest stays with you." },
@@ -66,15 +68,15 @@ export default function Accountants() {
   return (
     <PageShell
       eyebrow="For accountants"
-      title="Get your clients' receipts on WhatsApp"
+      title="Your clients send receipts on WhatsApp"
       intro={
         <>
-          <p>They send Jack a photo. He reads it. You check it and download the lot in a spreadsheet.</p>
+          <p>They send a photo and Jack reads it. You check it, then download the lot in a spreadsheet.</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-base">
-            <MainButton href="#try">Try it with 3 clients free</MainButton>
+            <MainButton href="#try">Try it free for 60 days</MainButton>
             <a href={accountantLogin} className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4">Log in</a>
           </div>
-          <p className="mt-3 text-base">No card and no time limit.</p>
+          <p className="mt-3 text-base">Up to 3 clients. No card needed.</p>
         </>
       }
     >
@@ -140,7 +142,7 @@ export default function Accountants() {
 
       <section className="mt-14" id="price">
         <h2 className="text-2xl font-extrabold tracking-tight">What it costs</h2>
-        <p className="mt-2 leading-7 text-muted">Your first 3 clients are free, with no card and no time limit. When you need more, pick a package on your own page after you log in. Your clients pay nothing.</p>
+        <p className="mt-2 leading-7 text-muted">Your first 60 days are free with up to 3 clients, and we don&apos;t ask for a card. To carry on, pick a package on your own page after you log in. Your clients pay nothing.</p>
         <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
           {packages.map((item) => (
             <li key={item.clients} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm last:col-span-2 sm:last:col-span-1">
@@ -150,7 +152,7 @@ export default function Accountants() {
           ))}
         </ul>
         <p className="mt-4 leading-7 text-muted">
-          Your 3 free clients come on top. No VAT to add. Change package or cancel any time. Need more than 100?{" "}
+          No VAT to add. Change package or cancel any time. Need more than 100?{" "}
           <a href={`mailto:${email}`} className="font-semibold text-ink underline">Email us</a>.
         </p>
         <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -162,7 +164,7 @@ export default function Accountants() {
       </section>
 
       <section className="mt-14" id="safety">
-        <h2 className="text-2xl font-extrabold tracking-tight">Keeping your clients&apos; receipts safe</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight">How we keep receipts safe</h2>
         <dl className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2">
           {safety.map((item) => (
             <div key={item.title}>
@@ -194,9 +196,9 @@ export default function Accountants() {
       </section>
 
       <section id="try" className="relative mt-14 scroll-mt-24 rounded-3xl bg-ink p-5 text-white sm:p-9">
-        <h2 className="text-2xl font-extrabold tracking-tight">Try it with 3 clients free</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight">Try it free for 60 days</h2>
         <p className="mt-2 leading-7 text-slate-300">
-          No card and no time limit. Tell us who you are, and we&apos;ll send you a login. Rather email? It&apos;s{" "}
+          Up to 3 clients, and no card needed. Tell us who you are and we&apos;ll send you a login. Rather email? It&apos;s{" "}
           <a href={`mailto:${email}`} className="font-semibold text-white underline">{email}</a>.
         </p>
         <TryForm />

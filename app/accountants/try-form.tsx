@@ -10,7 +10,7 @@ const API = process.env.NEXT_PUBLIC_API_URL ?? "https://trade-office.onrender.co
 const boxClass =
   "mt-1.5 block min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40";
 
-/** Three questions, enough for us to set an accountant up with 3 free clients. */
+/** Three questions, enough for us to set an accountant up with their free trial. */
 export default function TryForm() {
   const [status, setStatus] = useState<"ready" | "sending" | "sent">("ready");
   const [problem, setProblem] = useState("");
